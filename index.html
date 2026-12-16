@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7ff">
+<title>EduBridge — Learn by exploring</title>
+<style>
+:root{--ink:#17213b;--muted:#68728b;--blue:#536dfe;--purple:#8868e8;--mint:#dff8ee;--paper:#f6f7ff;--card:#fff;--line:#e7e9f4;--orange:#ffb86b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.6px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 7px 18px #536dfe38}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px;font-weight:650}.nav-cta,.primary{background:var(--blue);color:white;border:0;border-radius:13px;padding:12px 18px;font-weight:750;cursor:pointer;box-shadow:0 8px 20px #536dfe2b}
+.hero{padding:72px 0 58px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#eceeff;color:#5265df;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.3px}.dot{width:7px;height:7px;background:#6e7fff;border-radius:50%}h1{font-size:clamp(42px,6vw,66px);line-height:1.04;letter-spacing:-3px;margin:20px 0 18px;max-width:620px}h1 span{color:var(--blue)}.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:520px}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}.secondary{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 18px;font-weight:750;cursor:pointer}.hero-note{font-size:12px;color:var(--muted);margin-top:16px}
+.preview{background:linear-gradient(145deg,#e9edff,#f4edff);border-radius:28px;padding:24px;min-height:360px;position:relative;overflow:hidden}.preview-card{background:white;border:1px solid #ffffffb8;border-radius:22px;padding:22px;box-shadow:0 18px 45px #4e5c9d1c;position:relative;z-index:1}.preview-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:750}.tag{background:#e4f8ef;color:#26865f;padding:6px 9px;border-radius:99px}.orbit{height:180px;display:grid;place-items:center;position:relative}.planet{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ffdc9e,#f59b63 65%,#d86e72);box-shadow:inset -10px -10px 18px #9b4d5b44,0 10px 30px #ed9c7b55;z-index:2}.orbit:before,.orbit:after{content:"";position:absolute;width:210px;height:82px;border:2px solid #9a8af0;border-radius:50%;transform:rotate(-24deg)}.orbit:after{transform:rotate(35deg);width:160px;height:130px;border-color:#b7aaf8}.float-label{position:absolute;background:white;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:11px;font-weight:750;box-shadow:0 7px 18px #28325a12}.fl1{top:17px;left:4px}.fl2{bottom:10px;right:0}.preview-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.section{padding:54px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 30px}.section-head h2{font-size:34px;letter-spacing:-1.2px;margin:0 0 10px}.section-head p{color:var(--muted);line-height:1.6;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.feature-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;margin-bottom:16px;background:#edf0ff}.feature:nth-child(2) .feature-icon{background:#e4f8ef}.feature:nth-child(3) .feature-icon{background:#fff1e3}.feature h3{margin:0 0 8px;font-size:17px}.feature p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 15px 40px #28325a0b}.lab-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}.lab-head h2{font-size:29px;letter-spacing:-1px;margin:0 0 8px}.lab-head p{color:var(--muted);margin:0;line-height:1.5}.level{background:#fff4e6;color:#a76519;padding:8px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.question{background:#f5f6ff;border-radius:17px;padding:18px;margin:18px 0}.question strong{display:block;margin-bottom:12px}.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{border:1px solid #dfe3f5;background:white;color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}.choice.selected{border-color:var(--blue);background:#eef0ff;color:#4057e8}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.controls,.visual{border:1px solid var(--line);border-radius:18px;padding:18px}.controls h3,.visual h3{margin:0 0 16px;font-size:15px}.control{margin:18px 0}.control-line{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:750;margin-bottom:9px}.control-line output{color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}.visual{background:linear-gradient(180deg,#f9faff,#f0f2ff);display:flex;flex-direction:column}.force-stage{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.block{width:65px;height:65px;border-radius:17px;background:linear-gradient(145deg,#ffce91,#f59a64);box-shadow:inset -8px -8px 15px #bb6d4a33,0 12px 20px #e99b6d33;position:relative;z-index:2;animation:bob 2.4s ease-in-out infinite}.ground{position:absolute;bottom:32px;width:78%;height:3px;background:#b9c2df;border-radius:4px}.arrow{position:absolute;left:calc(50% + 40px);top:28px;height:88px;width:3px;background:var(--blue);transform-origin:top;transition:height .25s}.arrow:after{content:"";position:absolute;bottom:-2px;left:-6px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--blue)}.arrow-label{position:absolute;left:calc(50% + 54px);top:62px;color:var(--blue);font-size:12px;font-weight:850}.weight{font-size:29px;font-weight:850;letter-spacing:-1px}.weight small{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:0}.explain{background:#eaf8f1;border-radius:16px;padding:16px;margin-top:18px;color:#275f4c;line-height:1.6;font-size:14px}.explain strong{display:block;margin-bottom:5px}.formula{font-family:ui-monospace,SFMono-Regular,monospace;background:#ffffffb5;padding:3px 6px;border-radius:6px;color:#245c49}.lab-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}.muted{color:var(--muted);font-size:12px}.reset{background:white;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-weight:700;cursor:pointer}
+footer{padding:38px 0 48px;color:var(--muted);font-size:13px}.footer-inner{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:15px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:42px;gap:28px}.preview{min-height:320px}.feature-grid{grid-template-columns:1fr}.lab-grid{grid-template-columns:1fr}.lab{padding:18px}.lab-head{flex-direction:column}.hero-actions{flex-wrap:wrap}.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#"><span class="logo">E</span> EduBridge</a>
+  <nav><a href="#features">Explore</a><a href="#experiment">What If?</a><a href="#about">Our idea</a></nav>
+  <a class="nav-cta" href="#experiment">Try an experiment</a>
+</header>
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> LEARNING BUILT AROUND CURIOSITY</div>
+    <h1>Understand more by <span>exploring more.</span></h1>
+    <p class="lead">A learning space where questions turn into experiments. Build understanding with an AI tutor, explore big ideas, and see how the world works.</p>
+    <div class="hero-actions"><a class="primary" href="#experiment">Explore What If? →</a><a class="secondary" href="#features">Discover EduBridge</a></div>
+    <p class="hero-note">A first interactive concept prototype · more learning tools are in development</p>
+  </div>
+  <div class="preview">
+    <div class="preview-card">
+      <div class="preview-top"><span>WHAT IF? · SPACE & PHYSICS</span><span class="tag">Explore mode</span></div>
+      <div class="orbit"><span class="float-label fl1">Change a variable</span><div class="planet"></div><span class="float-label fl2">See what happens</span></div>
+      <div class="preview-foot"><span>Ask · Predict · Discover</span><span>01 / 05</span></div>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="features">
+  <div class="section-head"><h2>One platform. Two ways to learn.</h2><p>Whether you're studying for school or following a question just because it interests you, EduBridge gives you room to explore.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">✦</div><h3>AI Tutor · Nouri</h3><p>Get explanations that adapt to your level, practise a topic, and work through what you haven't understood yet.</p></article>
+    <article class="feature"><div class="feature-icon">◎</div><h3>What If?</h3><p>Make a prediction, change variables, and explore visual cause-and-effect experiments.</p></article>
+    <article class="feature"><div class="feature-icon">⌁</div><h3>Discover</h3><p>Explore science, space, history, and technology through connected ideas and questions.</p></article>
+  </div>
+</section>
+<section class="section wrap" id="experiment">
+  <div class="section-head"><h2>your first What If? experiment</h2><p>What happens to an object's weight when its mass or the strength of gravity changes?</p></div>
+  <div class="lab">
+    <div class="lab-head"><div><h2>Gravity & Mass</h2><p>Predict first, then experiment with the variables.</p></div><span class="level">Beginner · Physics</span></div>
+    <div class="question"><strong>What do you think happens if the mass doubles while gravity stays the same?</strong>
+      <div class="choices"><button class="choice" data-answer="same">Weight stays the same</button><button class="choice" data-answer="double">Weight doubles</button><button class="choice" data-answer="half">Weight becomes half</button></div>
+      <p id="feedback" class="muted" aria-live="polite">Choose your prediction to begin.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="controls">
+        <h3>Change the variables</h3>
+        <div class="control"><div class="control-line"><label for="mass">Mass</label><output id="massOut">10 kg</output></div><input id="mass" type="range" min="1" max="50" value="10"></div>
+        <div class="control"><div class="control-line"><label for="gravity">Gravity strength</label><output id="gravityOut">9.8 N/kg</output></div><input id="gravity" type="range" min="0" max="25" step=".1" value="9.8"></div>
+        <p class="muted">Try doubling the mass, then changing gravity. Watch the result update.</p>
+      </div>
+      <div class="visual">
+        <h3>Live visual representation</h3>
+        <div class="force-stage"><div class="block" id="block"></div><div class="arrow" id="arrow"></div><span class="arrow-label">weight ↓</span><div class="ground"></div></div>
+        <div class="weight"><span id="weightOut">98</span> <small>newtons (N)</small></div>
+      </div>
+    </div>
+    <div class="explain"><strong>What's happening?</strong><span id="explanation">Weight is the gravitational force acting on an object. It depends on both mass and gravitational field strength.</span><br><br><span class="formula">Weight = mass × gravity</span></div>
+    <div class="lab-actions"><span class="muted">Model: W = m × g · simplified near-surface calculation</span><button class="reset" id="reset">Reset experiment ↺</button></div>
+  </div>
+</section>
+<section class="section wrap" id="about"><div class="section-head"><h2>Curiosity is the starting point.</h2><p>EduBridge is being built as an educational platform for students and curious learners. This is the first web prototype: the interactive gravity experiment works, while the wider platform features are still being developed.</p></div></section>
+</main>
+<footer class="wrap"><div class="footer-inner"><span class="brand"><span class="logo">E</span> EduBridge</span><span>Understand more by exploring more.</span></div></footer>
+<script>
+const mass=document.getElementById('mass'), gravity=document.getElementById('gravity');
+const massOut=document.getElementById('massOut'), gravityOut=document.getElementById('gravityOut');
+const weightOut=document.getElementById('weightOut'), explanation=document.getElementById('explanation');
+const arrow=document.getElementById('arrow'), feedback=document.getElementById('feedback');
+function update(){
+ const m=Number(mass.value), g=Number(gravity.value), w=m*g;
+ massOut.textContent=m+' kg'; gravityOut.textContent=g.toFixed(1)+' N/kg';
+ weightOut.textContent=Number(w.toFixed(1)).toString();
+ arrow.style.height=(Math.max(8,Math.min(112,w/12)))+'px';
+ explanation.textContent=`With a mass of ${m} kg and gravity of ${g.toFixed(1)} N/kg, the object's weight is ${w.toFixed(1)} N. ${g===0?'With zero gravitational field strength in this simplified model, weight is zero, but the object's mass remains '+m+' kg.': 'If mass increases while gravity stays constant, weight increases in the same proportion. If gravity changes while mass stays constant, weight changes too.'}`;
+}
+mass.addEventListener('input',update);gravity.addEventListener('input',update);
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ feedback.textContent=btn.dataset.answer==='double'?'That prediction is correct. At constant gravity, doubling mass doubles weight.':'Not quite. At constant gravity, weight changes in direct proportion to mass. Now test it with the sliders.';
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+ mass.value=10;gravity.value=9.8;document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ feedback.textContent='Choose your prediction to begin.';update();
+});
+update();
+</script>
+</body>
+</html>
