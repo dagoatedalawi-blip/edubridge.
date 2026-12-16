@@ -5,6 +5,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EduBridge — Explore More</title>
+/* NOURI AI TUTOR */
+.tutor{
+ max-width:950px;
+ margin:auto;
+ background:white;
+ border:1px solid #e6e8f2;
+ border-radius:22px;
+ padding:28px;
+}
+.tutor-step{display:none}
+.tutor-step.active{display:block}
+.tutor-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+.tutor-option{
+ background:#f5f6ff;
+ border:1px solid #e1e4f3;
+ color:#192442;
+ text-align:left;
+ padding:17px;
+}
+.tutor-option.selected{
+ background:#e8ebff;
+ border:2px solid #536dfe;
+}
+.tutor-chat{
+ background:#f5f6ff;
+ border-radius:15px;
+ padding:17px;
+ min-height:180px;
+ margin:15px 0;
+}
+.chat-message{
+ padding:12px 15px;
+ border-radius:13px;
+ margin:10px 0;
+ max-width:90%;
+ line-height:1.6;
+}
+.nouri-message{background:white}
+.student-message{
+ background:#536dfe;
+ color:white;
+ margin-left:auto;
+}
+.tutor-input{
+ display:flex;
+ gap:8px;
+}
+.tutor-input input{
+ flex:1;
+ min-width:0;
+ border:1px solid #dddff0;
+ border-radius:12px;
+ padding:13px;
+}
+.progress-track{
+ height:7px;
+ background:#e9ebf5;
+ border-radius:10px;
+ overflow:hidden;
+ margin:15px 0;
+}
+.progress-fill{
+ height:100%;
+ width:0;
+ background:#536dfe;
+ transition:width .3s;
+}
+.diagnostic-question{
+ background:#f5f6ff;
+ padding:18px;
+ border-radius:14px;
+ margin:15px 0;
+}
+@media(max-width:600px){
+ .tutor-options{grid-template-columns:1fr}
+ .tutor{padding:19px}
+}
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f6ff;color:#192442}
@@ -154,6 +237,76 @@ nav{display:none}
 </div>
 </section>
 
+<section id="nouri">
+ <div class="section-title">
+  <h2>Meet Nouri</h2>
+  <p>Your personal learning companion.</p>
+ </div>
+
+ <div class="tutor">
+  <div id="welcome" class="tutor-step active">
+   <h2>Welcome to Nouri.</h2>
+   <p>Let's personalize your learning experience. First, tell me which grade you're studying.</p>
+   <div class="tutor-options">
+    <button class="tutor-option" onclick="chooseGrade('First Intermediate')">First Intermediate</button>
+    <button class="tutor-option" onclick="chooseGrade('Second Intermediate')">Second Intermediate</button>
+    <button class="tutor-option" onclick="chooseGrade('Third Intermediate')">Third Intermediate</button>
+    <button class="tutor-option" onclick="chooseGrade('Fourth Preparatory')">Fourth Preparatory</button>
+    <button class="tutor-option" onclick="chooseGrade('Fifth Preparatory')">Fifth Preparatory</button>
+    <button class="tutor-option" onclick="chooseGrade('Sixth Preparatory')">Sixth Preparatory</button>
+   </div>
+  </div>
+
+  <div id="subjects" class="tutor-step">
+   <h2>Choose your subject.</h2>
+   <p id="gradeLabel"></p>
+   <div class="tutor-options">
+    <button class="tutor-option" onclick="chooseSubject('Mathematics')">Mathematics</button>
+    <button class="tutor-option" onclick="chooseSubject('Physics')">Physics</button>
+    <button class="tutor-option" onclick="chooseSubject('Chemistry')">Chemistry</button>
+    <button class="tutor-option" onclick="chooseSubject('Biology')">Biology</button>
+    <button class="tutor-option" onclick="chooseSubject('English')">English</button>
+    <button class="tutor-option" onclick="chooseSubject('Arabic')">Arabic</button>
+    <button class="tutor-option" onclick="chooseSubject('Islamic Education')">Islamic Education</button>
+    <button class="tutor-option" onclick="chooseSubject('Computer Science')">Computer Science</button>
+   </div>
+   <button class="secondary" onclick="showTutorStep('welcome')">Back</button>
+  </div>
+
+  <div id="diagnostic" class="tutor-step">
+   <h2>Let's discover what you know.</h2>
+   <p id="diagnosticLabel"></p>
+   <div class="progress-track">
+    <div class="progress-fill" id="diagnosticProgress"></div>
+   </div>
+   <div id="diagnosticContent"></div>
+   <button class="primary" id="nextDiagnostic">Next question →</button>
+  </div>
+
+  <div id="results" class="tutor-step">
+   <h2>Your learning profile</h2>
+   <p id="resultText"></p>
+   <p id="resultNote"></p>
+   <button class="primary" onclick="openTutorChat()">Start learning with Nouri →</button>
+  </div>
+
+  <div id="chat" class="tutor-step">
+   <h2>✦ Nouri</h2>
+   <p id="chatDetails"></p>
+   <div class="tutor-chat" id="chatMessages">
+    <div class="chat-message nouri-message">
+     Hello! I'm Nouri. Ask me a question about your subject, or tell me what you'd like explained.
+    </div>
+   </div>
+   <div class="tutor-input">
+    <input id="studentQuestion" placeholder="Ask Nouri a question...">
+    <button class="primary" onclick="sendTutorMessage()">Send</button>
+   </div>
+   <p id="chatNotice">Demo mode: real AI and verified textbook answers will be enabled after backend and curriculum integration.</p>
+  </div>
+ </div>
+</section>
+
 <section id="about">
 <div class="section-title">
 <h2>Curiosity is the starting point.</h2>
@@ -216,6 +369,166 @@ document.getElementById("reset").addEventListener("click",()=>{
 });
 
 update();
+ 
+let nouriGrade = "";
+let nouriSubject = "";
+let diagnosticIndex = 0;
+let diagnosticAnswers = [];
+
+const demoQuestions = {
+ Mathematics: [
+  {q:"What is the value of x in 3x = 18?",a:["3","6","9","15"],correct:1,topic:"Algebra"},
+  {q:"What is the square of 5?",a:["10","15","20","25"],correct:3,topic:"Powers"},
+  {q:"What is 1/2 + 1/4?",a:["2/6","3/4","1/6","1"],correct:1,topic:"Fractions"}
+ ],
+ Physics: [
+  {q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],correct:1,topic:"Force"},
+  {q:"What happens to weight if mass doubles and gravity stays constant?",a:["It halves","It stays the same","It doubles","It becomes zero"],correct:2,topic:"Weight"},
+  {q:"Which quantity has both magnitude and direction?",a:["Mass","Time","Velocity","Temperature"],correct:2,topic:"Vectors"}
+ ]
+};
+
+function showTutorStep(id){
+ document.querySelectorAll(".tutor-step").forEach(step=>{
+  step.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+}
+
+function chooseGrade(grade){
+ nouriGrade = grade;
+ document.getElementById("gradeLabel").textContent =
+  "Selected grade: " + grade + ". Now choose a subject.";
+ showTutorStep("subjects");
+}
+
+function chooseSubject(subject){
+ nouriSubject = subject;
+ diagnosticIndex = 0;
+ diagnosticAnswers = [];
+
+ document.getElementById("diagnosticLabel").textContent =
+  nouriGrade + " · " + nouriSubject;
+
+ const questions = demoQuestions[nouriSubject];
+
+ if(!questions){
+  document.getElementById("diagnosticContent").innerHTML =
+   "<p>This subject's diagnostic question bank is not configured yet. It needs questions verified against your grade's Baghdad College curriculum before it can assess your knowledge accurately.</p>";
+  document.getElementById("nextDiagnostic").textContent = "Continue to tutor";
+  document.getElementById("nextDiagnostic").onclick = ()=>{
+   document.getElementById("resultText").textContent =
+    "Your " + nouriSubject + " learning space is ready.";
+   document.getElementById("resultNote").textContent =
+    "A curriculum-based diagnostic will be available once its question bank is added.";
+   showTutorStep("results");
+  };
+  showTutorStep("diagnostic");
+  return;
+ }
+
+ document.getElementById("nextDiagnostic").textContent = "Next question →";
+ document.getElementById("nextDiagnostic").onclick = nextDiagnostic;
+ renderDiagnostic();
+ showTutorStep("diagnostic");
+}
+
+function renderDiagnostic(){
+ const questions = demoQuestions[nouriSubject];
+ const q = questions[diagnosticIndex];
+
+ document.getElementById("diagnosticProgress").style.width =
+  (diagnosticIndex / questions.length * 100) + "%";
+
+ let html = '<div class="diagnostic-question">';
+ html += '<b>Question ' + (diagnosticIndex+1) + ' of ' + questions.length + '</b>';
+ html += '<p>' + q.q + '</p>';
+
+ q.a.forEach((answer,i)=>{
+  html += '<label style="display:block;margin:12px 0">';
+  html += '<input type="radio" name="diagnosticAnswer" value="' + i + '"> ';
+  html += answer + '</label>';
+ });
+
+ html += '</div>';
+
+ document.getElementById("diagnosticContent").innerHTML = html;
+}
+
+function nextDiagnostic(){
+ const selected = document.querySelector('input[name="diagnosticAnswer"]:checked');
+
+ if(!selected){
+  alert("Please select an answer first.");
+  return;
+ }
+
+ diagnosticAnswers.push(Number(selected.value));
+ diagnosticIndex++;
+
+ const questions = demoQuestions[nouriSubject];
+
+ if(diagnosticIndex < questions.length){
+  renderDiagnostic();
+ }else{
+  showDiagnosticResults();
+ }
+}
+
+function showDiagnosticResults(){
+ const questions = demoQuestions[nouriSubject];
+ let score = 0;
+
+ questions.forEach((q,i)=>{
+  if(diagnosticAnswers[i] === q.correct) score++;
+ });
+
+ document.getElementById("diagnosticProgress").style.width = "100%";
+
+ document.getElementById("resultText").textContent =
+  "You answered " + score + " out of " + questions.length + " questions correctly.";
+
+ document.getElementById("resultNote").textContent =
+  "This is an initial demonstration assessment, not a definitive measure of your ability. Nouri will need more curriculum-specific questions to identify topic-level strengths and weaknesses.";
+
+ showTutorStep("results");
+}
+
+function openTutorChat(){
+ document.getElementById("chatDetails").textContent =
+  nouriGrade + " · " + nouriSubject;
+ showTutorStep("chat");
+}
+
+function sendTutorMessage(){
+ const input = document.getElementById("studentQuestion");
+ const question = input.value.trim();
+
+ if(!question) return;
+
+ const messages = document.getElementById("chatMessages");
+
+ const studentMessage = document.createElement("div");
+ studentMessage.className = "chat-message student-message";
+ studentMessage.textContent = question;
+ messages.appendChild(studentMessage);
+
+ const reply = document.createElement("div");
+ reply.className = "chat-message nouri-message";
+ reply.textContent =
+  "Thanks for your question! The Nouri chat interface is working, but genuine AI responses are not connected yet. The next development step is connecting a secure AI backend and the verified " +
+  nouriGrade + " " + nouriSubject +
+  " Baghdad College curriculum, so I can explain this accurately instead of inventing an answer.";
+
+ messages.appendChild(reply);
+ input.value = "";
+ messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("studentQuestion").addEventListener("keydown",e=>{
+ if(e.key === "Enter") sendTutorMessage();
+});
+
 </script>
 
 </body>
