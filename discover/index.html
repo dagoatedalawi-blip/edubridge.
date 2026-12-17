@@ -1,14 +1,206 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Discover - EduBridge</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover | EduBridge</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f8fc;
+  color: #20243a;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #e9eaf0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #5146c8;
+}
+
+header a {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+.intro {
+  margin-bottom: 38px;
+}
+
+.intro h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  margin: 0 0 12px;
+}
+
+.intro p {
+  color: #777b8c;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 580px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.subject {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #ededf2;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.subject:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #20243a15;
+}
+
+.subject img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+}
+
+.subject-content {
+  padding: 19px;
+}
+
+.subject h2 {
+  margin: 0 0 9px;
+  font-size: 21px;
+}
+
+.subject p {
+  color: #777b8c;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 15px;
+}
+
+.explore {
+  color: #5146c8;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+  font-size: 13px;
+}
+
+</style>
 </head>
+
 <body>
-  <h1>Discover</h1>
-  <p>Explore science, technology, astronomy and more.</p>
-  <p>Coming soon.</p>
-  <a href="../">Back to EduBridge Home</a>
+
+<header>
+  <div class="logo">EduBridge</div>
+  <a href="../">← Back to Home</a>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h1>Discover something new.</h1>
+    <p>
+      Explore the universe, understand how things work,
+      and uncover the science behind the world around you.
+    </p>
+  </section>
+
+  <section class="subjects">
+
+    <a class="subject" href="./physics/">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80" alt="Physics">
+      <div class="subject-content">
+        <h2>Physics</h2>
+        <p>Discover forces, energy, motion, electricity and the laws of nature.</p>
+        <span class="explore">Explore Physics →</span>
+      </div>
+    </a>
+
+    <a class="subject" href="./astronomy/">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Astronomy">
+      <div class="subject-content">
+        <h2>Astronomy</h2>
+        <p>Explore planets, stars, galaxies, black holes and the universe.</p>
+        <span class="explore">Explore Astronomy →</span>
+      </div>
+    </a>
+
+    <a class="subject" href="./chemistry/">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80" alt="Chemistry">
+      <div class="subject-content">
+        <h2>Chemistry</h2>
+        <p>Explore atoms, elements, reactions and the building blocks of matter.</p>
+        <span class="explore">Explore Chemistry →</span>
+      </div>
+    </a>
+
+    <a class="subject" href="./biology/">
+      <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80" alt="Biology">
+      <div class="subject-content">
+        <h2>Biology</h2>
+        <p>Discover living organisms, cells, genetics and the human body.</p>
+        <span class="explore">Explore Biology →</span>
+      </div>
+    </a>
+
+    <a class="subject" href="./earth-science/">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Earth Science">
+      <div class="subject-content">
+        <h2>Earth Science</h2>
+        <p>Understand our planet, oceans, climate, rocks and natural processes.</p>
+        <span class="explore">Explore Earth Science →</span>
+      </div>
+    </a>
+
+    <a class="subject" href="./technology/">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80" alt="Technology">
+      <div class="subject-content">
+        <h2>Technology</h2>
+        <p>Explore robotics, artificial intelligence, engineering and innovation.</p>
+        <span class="explore">Explore Technology →</span>
+      </div>
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  EduBridge · Understand more by exploring more.
+</footer>
+
 </body>
 </html>
