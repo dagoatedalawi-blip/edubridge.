@@ -2,412 +2,1014 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edu AI - EduBridge</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>Edu AI — EduBridge</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080d1b;
+  --panel:#111a30;
+  --panel2:#18243d;
+  --text:#f4f5ff;
+  --muted:#a0abc4;
+  --border:#2c3b5b;
+  --purple:#a58aff;
+  --blue:#68b5ff;
+  --header:#080d1bee;
+  --shadow:#0004;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6ff;
-      color: #172554;
-      min-height: 100vh;
-    }
+body.light {
+  color-scheme:light;
+  --bg:#f7f9f8;
+  --panel:#ffffff;
+  --panel2:#f2efff;
+  --text:#292b43;
+  --muted:#74758e;
+  --border:#e7e1f1;
+  --purple:#9676cf;
+  --blue:#659bd9;
+  --header:#f9fbf9ee;
+  --shadow:#8070a51a;
+}
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 7%;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
-    }
+*{box-sizing:border-box}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 27px;
-      font-weight: 800;
-      color: #172554;
-    }
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 90% 0%,#29205b44,transparent 40%),
+    radial-gradient(ellipse at 0% 80%,#102e4b44,transparent 40%),
+    var(--bg);
+  transition:background .3s,color .3s;
+}
 
-    .logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      display: grid;
-      place-items: center;
-      font-size: 29px;
-      position: relative;
-      box-shadow: 0 5px 15px #2563eb35;
-    }
+body.light{
+  background:
+    radial-gradient(ellipse at 5% 5%,#d9f2e3aa,transparent 38%),
+    radial-gradient(ellipse at 90% 12%,#eadfffaa,transparent 38%),
+    radial-gradient(ellipse at 85% 85%,#ffe2ed88,transparent 35%),
+    radial-gradient(ellipse at 10% 85%,#dceeff88,transparent 35%),
+    var(--bg);
+}
 
-    .logo span {
-      position: absolute;
-      font-size: 17px;
-      top: -9px;
-      right: -7px;
-    }
+a{text-decoration:none;color:inherit}
+button{font:inherit}
 
-    .brand small {
-      display: block;
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 500;
-      margin-top: 3px;
-    }
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--header);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
 
-    header a {
-      text-decoration: none;
-      color: #1d4ed8;
-      font-weight: 700;
-    }
+.nav{
+  max-width:1250px;
+  margin:auto;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
 
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 45px 22px;
-    }
+.brand{
+  font-size:22px;
+  font-weight:850;
+  letter-spacing:-1px;
+}
 
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 35px;
-      padding: 35px 20px 55px;
-      text-align: left;
-    }
+.brand span{color:var(--blue)}
 
-    .mascot {
-      width: 155px;
-      height: 155px;
-      min-width: 155px;
-      border-radius: 42px;
-      background: linear-gradient(135deg, #dbeafe, #ede9fe);
-      display: grid;
-      place-items: center;
-      font-size: 83px;
-      box-shadow: 0 12px 30px #1e40af18;
-      position: relative;
-    }
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
 
-    .mascot .cap {
-      position: absolute;
-      top: -20px;
-      right: -12px;
-      font-size: 39px;
-    }
+.nav-right a{
+  font-size:13px;
+  color:var(--muted);
+}
 
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 55px);
-      margin-bottom: 12px;
-    }
+.nav-right a:hover{color:var(--text)}
 
-    .hero h1 span {
-      color: #2563eb;
-    }
+.theme-toggle{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:12px;
+}
 
-    .hero p {
-      color: #475569;
-      font-size: 18px;
-      line-height: 1.6;
-    }
+.layout{
+  max-width:1250px;
+  margin:auto;
+  padding:35px 5% 60px;
+}
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 25px;
-    }
+.welcome{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  margin-bottom:30px;
+}
 
-    .section-title h2 {
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
+.eyebrow{
+  color:var(--purple);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
 
-    .section-title p {
-      color: #64748b;
-    }
+h1{
+  font-size:clamp(30px,4vw,43px);
+  letter-spacing:-1.8px;
+  margin:10px 0;
+}
 
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 17px;
-    }
+.gradient{
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
 
-    .subject {
-      border: 2px solid transparent;
-      border-radius: 22px;
-      padding: 25px 15px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-      min-height: 220px;
-      background: white;
-      color: #172554;
-      box-shadow: 0 7px 20px #1725540b;
-    }
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  margin:0;
+}
 
-    .subject:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px #17255418;
-    }
+.workspace{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
 
-    .subject.selected {
-      border-color: #2563eb;
-      background: #eff6ff;
-    }
+.sidebar,.main-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 12px 35px var(--shadow);
+}
 
-    .subject .symbol {
-      font-size: 45px;
-      margin-bottom: 15px;
-    }
+.sidebar{padding:20px}
 
-    .subject h3 {
-      font-size: 19px;
-      margin-bottom: 9px;
-    }
+.side-title{
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:1px;
+  font-weight:800;
+  margin:0 0 15px;
+}
 
-    .subject p {
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.subject-list{
+  display:grid;
+  gap:9px;
+}
 
-    .continue {
-      margin: 30px auto 0;
-      max-width: 700px;
-      padding: 25px;
-      border-radius: 22px;
-      background: linear-gradient(120deg, #2563eb, #312e81);
-      color: white;
-      text-align: center;
-      display: none;
-    }
+.subject{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px;
+  border:1px solid transparent;
+  border-radius:12px;
+  background:var(--panel2);
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+  transition:.2s;
+}
 
-    .continue h2 {
-      margin-bottom: 10px;
-    }
+.subject:hover{
+  transform:translateX(3px);
+  border-color:var(--purple);
+}
 
-    .continue p {
-      color: #dbeafe;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
+.subject.active{
+  border-color:var(--purple);
+  background:linear-gradient(110deg,#8b72db24,#5b9fe724);
+  box-shadow:inset 3px 0 var(--purple);
+}
 
-    button {
-      font: inherit;
-    }
+.subject-icon{
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  font-size:18px;
+  background:#9b86e522;
+}
 
-    .start-button {
-      border: 0;
-      border-radius: 30px;
-      padding: 13px 27px;
-      background: white;
-      color: #1d4ed8;
-      font-weight: 800;
-      cursor: pointer;
-    }
+.subject-name{
+  font-size:13px;
+  font-weight:700;
+}
 
-    .start-button:hover {
-      background: #dbeafe;
-    }
+.subject-desc{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 55px;
-    }
+.side-divider{
+  height:1px;
+  background:var(--border);
+  margin:23px 0;
+}
 
-    .feature {
-      background: white;
-      padding: 20px;
-      border-radius: 17px;
-      text-align: center;
-      color: #334155;
-      font-size: 14px;
-      box-shadow: 0 5px 18px #17255408;
-    }
+.diagnostic-card{
+  padding:17px;
+  border:1px solid #8c77c855;
+  border-radius:15px;
+  background:linear-gradient(145deg,#8e78d51b,#68b5ff0d);
+}
 
-    .feature strong {
-      display: block;
-      color: #1d4ed8;
-      margin-bottom: 7px;
-      font-size: 16px;
-    }
+.diagnostic-card h3{
+  font-size:15px;
+  margin:0 0 8px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
+.diagnostic-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin:0 0 15px;
+}
 
-    @media (max-width: 750px) {
-      .subjects {
-        grid-template-columns: repeat(2, 1fr);
-      }
+.small-btn{
+  width:100%;
+  padding:11px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#438fe9,#8064e6);
+  color:white;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+}
 
-      .hero {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
+.small-btn:hover{filter:brightness(1.1)}
 
-    @media (max-width: 420px) {
-      .subjects {
-        grid-template-columns: 1fr;
-      }
+.main-panel{
+  min-height:660px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
 
-      .features {
-        grid-template-columns: 1fr;
-      }
+.panel-top{
+  padding:17px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
 
-      header {
-        padding: 15px;
-      }
-    }
-  </style>
+.tutor-identity{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.mini-avatar{
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#d0c3ff,#8064e6,#302b83);
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 18px #9276ff55;
+}
+
+.mini-avatar span{
+  width:15px;
+  height:8px;
+  border-radius:50%;
+  background:white;
+  box-shadow:8px 0 0 white;
+}
+
+.tutor-name{
+  font-weight:800;
+  font-size:14px;
+}
+
+.online{
+  display:block;
+  font-size:10px;
+  color:#62c99a;
+  margin-top:4px;
+}
+
+.panel-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.pill{
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:7px 10px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.chat-content{
+  flex:1;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+}
+
+.intro{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin:12px auto 25px;
+  max-width:550px;
+  width:100%;
+}
+
+.mascot-area{
+  width:150px;
+  height:145px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.mascot{
+  width:125px;
+  height:120px;
+  border-radius:48% 52% 42% 58% / 47% 44% 56% 53%;
+  background:linear-gradient(145deg,#d0c3ff,#9879f2 38%,#5945c2 76%,#302b83);
+  box-shadow:
+    0 0 45px #9276ff88,
+    inset -12px -15px 25px #33277a88,
+    inset 8px 8px 18px #ffffff55;
+  display:grid;
+  place-items:center;
+  animation:float 4s ease-in-out infinite;
+  position:relative;
+}
+
+.mascot:before{
+  content:"";
+  position:absolute;
+  width:30px;
+  height:25px;
+  top:12px;
+  left:18px;
+  border-radius:50%;
+  background:#ffffff66;
+  filter:blur(10px);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+
+.face{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.brows{
+  display:flex;
+  gap:24px;
+  margin-bottom:4px;
+}
+
+.brow{
+  width:20px;
+  height:5px;
+  border-radius:50%;
+  background:#392b82;
+  transform:rotate(-7deg);
+  transition:.2s;
+}
+
+.brow:last-child{transform:rotate(7deg)}
+
+.eyes{
+  display:flex;
+  gap:13px;
+}
+
+.eye{
+  width:34px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff,#d8eaff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 0 12px #b7eaff77;
+  transition:.2s;
+}
+
+.pupil{
+  width:16px;
+  height:21px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#75f4ff,#2689ce 45%,#132a67);
+  position:relative;
+  transition:.2s;
+}
+
+.pupil:after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:6px;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  background:white;
+}
+
+.mouth{
+  width:19px;
+  height:8px;
+  margin-top:10px;
+  border-bottom:3px solid #382c83;
+  border-radius:0 0 20px 20px;
+  transition:.2s;
+}
+
+.mascot.correct .eye{
+  height:43px;
+  width:37px;
+}
+
+.mascot.correct .brow{
+  transform:translateY(-4px) rotate(-12deg);
+}
+
+.mascot.correct .mouth{
+  width:24px;
+  height:12px;
+}
+
+.mascot.thinking .brow:first-child{
+  transform:translateY(-5px) rotate(-18deg);
+}
+
+.mascot.thinking .brow:last-child{
+  transform:translateY(2px) rotate(18deg);
+}
+
+.mascot.thinking .pupil{
+  transform:translate(-3px,-5px);
+}
+
+.mascot.thinking .mouth{
+  width:9px;
+  height:4px;
+  border:3px solid #382c83;
+  border-radius:50%;
+}
+
+.mascot.incorrect .brow:first-child{
+  transform:translateY(-4px) rotate(12deg);
+}
+
+.mascot.incorrect .brow:last-child{
+  transform:translateY(-4px) rotate(-12deg);
+}
+
+.mascot.incorrect .pupil{
+  transform:translateX(3px);
+}
+
+.mascot.incorrect .mouth{
+  width:13px;
+  height:5px;
+  border-bottom:3px solid #382c83;
+  border-radius:50%;
+}
+
+.intro-copy h2{
+  font-size:22px;
+  margin:0 0 8px;
+  letter-spacing:-.5px;
+}
+
+.intro-copy p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin:0;
+}
+
+.chat-message{
+  max-width:560px;
+  width:100%;
+  margin:0 auto 14px;
+  padding:16px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:15px;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.chat-message strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+.chat-message p{
+  color:var(--muted);
+  margin:0;
+}
+
+.chat-message.user{
+  margin-left:auto;
+  max-width:75%;
+  background:linear-gradient(110deg,#438fe933,#8064e633);
+}
+
+.chat-message.notice{
+  border-color:#d4b97866;
+  background:#d4b97812;
+}
+
+.suggestions{
+  max-width:560px;
+  width:100%;
+  margin:8px auto 20px;
+}
+
+.suggestions-title{
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.suggestion-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.suggestion{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:11px;
+  transition:.2s;
+}
+
+.suggestion:hover{
+  border-color:var(--purple);
+  background:var(--panel2);
+}
+
+.chat-area{
+  margin-top:auto;
+  padding:17px 22px 20px;
+  border-top:1px solid var(--border);
+}
+
+.chat-form{
+  display:flex;
+  gap:10px;
+  padding:8px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.chat-form input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  padding:8px;
+  font-size:13px;
+}
+
+.chat-form input::placeholder{color:var(--muted)}
+
+.send{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#438fe9,#8064e6);
+  color:white;
+  cursor:pointer;
+  font-size:19px;
+}
+
+.chat-note{
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  margin:11px 0 0;
+}
+
+.empty-state{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+}
+
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#050816bb;
+  backdrop-filter:blur(7px);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-backdrop.show{display:flex}
+
+.modal{
+  width:min(470px,100%);
+  padding:27px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 20px 70px #0005;
+}
+
+.modal h2{
+  font-size:23px;
+  margin:0 0 10px;
+}
+
+.modal p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.tier{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.tier:last-of-type{border:0}
+
+.tier span:last-child{
+  color:var(--purple);
+  font-weight:800;
+}
+
+.modal-buttons{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.modal-buttons button{
+  flex:1;
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+
+.close-btn{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+}
+
+@media(max-width:850px){
+  .workspace{grid-template-columns:1fr}
+  .sidebar{order:2}
+  .main-panel{order:1}
+  .subject-list{grid-template-columns:repeat(2,1fr)}
+  .welcome{align-items:flex-start}
+}
+
+@media(max-width:560px){
+  .nav{flex-wrap:wrap}
+  .nav-right{gap:12px}
+  .nav-right a{font-size:11px}
+  .layout{padding:25px 4% 45px}
+  .welcome{display:block}
+  .intro{flex-direction:column;text-align:center;gap:10px}
+  .chat-content{padding:20px 14px}
+  .mascot-area{height:135px}
+  .panel-top{padding:14px}
+  .pill{display:none}
+  .chat-area{padding:13px}
+  .subject-list{grid-template-columns:1fr 1fr}
+  .subject{padding:10px}
+  .subject-desc{font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="logo">😎<span>🎓</span></div>
-      <div>
-        Edu AI
-        <small>Learn • Practice • Excel</small>
+<header>
+  <div class="nav">
+    <a href="../" class="brand">Edu<span>Bridge</span></a>
+
+    <div class="nav-right">
+      <a href="../">Home</a>
+      <a href="../whatif/">What If?</a>
+      <a href="../discover/">Discover</a>
+
+      <button class="theme-toggle" id="themeToggle">
+        ☀ <span id="themeLabel">Light mode</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="welcome">
+    <div>
+      <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
+      <h1>Meet <span class="gradient">Edu AI.</span></h1>
+      <p class="subtitle">
+        Ask questions, explore ideas, and understand things
+        beyond memorization.
+      </p>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <aside class="sidebar">
+
+      <p class="side-title">CHOOSE A SUBJECT</p>
+
+      <div class="subject-list">
+
+        <button class="subject active" data-subject="Mathematics">
+          <span class="subject-icon">∑</span>
+          <span>
+            <span class="subject-name">Mathematics</span>
+            <span class="subject-desc">Numbers and reasoning</span>
+          </span>
+        </button>
+
+        <button class="subject" data-subject="Physics">
+          <span class="subject-icon">⚛</span>
+          <span>
+            <span class="subject-name">Physics</span>
+            <span class="subject-desc">How the universe works</span>
+          </span>
+        </button>
+
+        <button class="subject" data-subject="Chemistry">
+          <span class="subject-icon">◈</span>
+          <span>
+            <span class="subject-name">Chemistry</span>
+            <span class="subject-desc">Matter and reactions</span>
+          </span>
+        </button>
+
+        <button class="subject" data-subject="Biology">
+          <span class="subject-icon">⌬</span>
+          <span>
+            <span class="subject-name">Biology</span>
+            <span class="subject-desc">Life and living systems</span>
+          </span>
+        </button>
+
       </div>
+
+      <div class="side-divider"></div>
+
+      <div class="diagnostic-card">
+        <h3>Discover your level</h3>
+        <p>
+          Take a diagnostic to identify your strengths,
+          weaknesses, and areas to improve.
+        </p>
+        <button class="small-btn" id="openDiagnostic">
+          Explore diagnostic →
+        </button>
+      </div>
+
+      <div class="side-divider"></div>
+
+      <p class="side-title">YOUR LEARNING PATH</p>
+      <p class="subtitle" style="font-size:12px">
+        Your topic-level progress and personalized recommendations
+        will appear here as learning features are connected.
+      </p>
+
+    </aside>
+
+    <section class="main-panel">
+
+      <div class="panel-top">
+        <div class="tutor-identity">
+          <div class="mini-avatar"><span></span></div>
+          <div>
+            <div class="tutor-name">Edu AI</div>
+            <span class="online">Learning companion</span>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <span class="pill" id="subjectPill">Mathematics</span>
+          <span class="pill">Tutor workspace</span>
+        </div>
+      </div>
+
+      <div class="chat-content" id="chatContent">
+
+        <div class="intro">
+          <div class="mascot-area">
+            <div class="mascot" id="mascot">
+              <div class="face">
+                <div class="brows">
+                  <div class="brow"></div>
+                  <div class="brow"></div>
+                </div>
+                <div class="eyes">
+                  <div class="eye"><div class="pupil"></div></div>
+                  <div class="eye"><div class="pupil"></div></div>
+                </div>
+                <div class="mouth"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-copy">
+            <h2>Hey there. Ready to learn?</h2>
+            <p id="introText">
+              I'm here to help you understand mathematics,
+              from the foundations to more challenging ideas.
+              No memorizing without understanding.
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-message">
+          <strong>Welcome to Edu AI.</strong>
+          <p>
+            Choose a subject, explore the diagnostic system,
+            or start by writing down a question you'd like to understand.
+          </p>
+        </div>
+
+        <div class="suggestions">
+          <div class="suggestions-title">TRY EXPLORING</div>
+          <div class="suggestion-list">
+            <button class="suggestion" data-prompt="Explain a difficult concept to me.">
+              Explain a concept
+            </button>
+            <button class="suggestion" data-prompt="Give me a challenging practice problem.">
+              Challenge me
+            </button>
+            <button class="suggestion" data-prompt="Help me understand where I am struggling.">
+              Find my weak spots
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chat-area">
+        <form class="chat-form" id="chatForm">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Ask Edu AI anything..."
+            autocomplete="off"
+            aria-label="Your question"
+          >
+          <button class="send" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="chat-note">
+          Edu AI's live AI connection is not enabled yet. This is the interface prototype.
+        </p>
+      </div>
+
+    </section>
+
+  </section>
+</main>
+
+<div class="modal-backdrop" id="diagnosticModal">
+  <div class="modal">
+    <div class="eyebrow">PERSONALIZED LEARNING</div>
+    <h2>Your diagnostic journey</h2>
+    <p>
+      The diagnostic is designed to estimate your understanding
+      across the selected subject. It will adapt its difficulty
+      and identify topics that need more attention.
+    </p>
+
+    <div class="tier">
+      <span>Foundation</span>
+      <span>4 questions</span>
+    </div>
+    <div class="tier">
+      <span>Application</span>
+      <span>4 questions</span>
+    </div>
+    <div class="tier">
+      <span>Advanced</span>
+      <span>4 questions</span>
     </div>
 
-    <a href="../">← EduBridge Home</a>
-  </header>
+    <p>
+      Total: 12 questions. Results will track topic-level strengths
+      and weaknesses. Questions will be added after verification
+      against the correct English-medium textbook.
+    </p>
 
-  <main>
-
-    <section class="hero">
-      <div class="mascot">
-        😎
-        <span class="cap">🎓</span>
-      </div>
-
-      <div>
-        <h1>Hi, I'm <span>Edu AI!</span></h1>
-        <p>Your smart learning companion.</p>
-        <p>Choose a subject and let's start learning!</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-title">
-        <h2>What would you like to learn?</h2>
-        <p>Choose a subject to begin your learning journey.</p>
-      </div>
-
-      <div class="subjects">
-
-        <button class="subject" onclick="chooseSubject('Mathematics', this)">
-          <div class="symbol">📐</div>
-          <h3>Mathematics</h3>
-          <p>Numbers, algebra and problem-solving.</p>
-        </button>
-
-        <button class="subject" onclick="chooseSubject('Physics', this)">
-          <div class="symbol">⚛️</div>
-          <h3>Physics</h3>
-          <p>Motion, energy and the universe.</p>
-        </button>
-
-        <button class="subject" onclick="chooseSubject('Chemistry', this)">
-          <div class="symbol">🧪</div>
-          <h3>Chemistry</h3>
-          <p>Atoms, reactions and matter.</p>
-        </button>
-
-        <button class="subject" onclick="chooseSubject('Biology', this)">
-          <div class="symbol">🧬</div>
-          <h3>Biology</h3>
-          <p>Life, cells and living organisms.</p>
-        </button>
-
-      </div>
-    </section>
-
-    <section class="continue" id="continuePanel">
-      <h2 id="selectedTitle">Mathematics selected!</h2>
-      <p>
-        Your next step is a diagnostic test.
-        Edu AI will use it to estimate your strengths
-        and identify topics that need more practice.
-      </p>
-      <button class="start-button" onclick="beginDiagnostic()">
-        Continue →
+    <div class="modal-buttons">
+      <button class="close-btn" id="closeDiagnostic">Close</button>
+      <button class="small-btn" id="confirmDiagnostic">
+        Got it
       </button>
-    </section>
+    </div>
+  </div>
+</div>
 
-    <section class="features">
-      <div class="feature">
-        <strong>Personalized Learning</strong>
-        Explanations adapted to your understanding.
-      </div>
+<script>
+const toggle = document.getElementById("themeToggle");
+const themeLabel = document.getElementById("themeLabel");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
-      <div class="feature">
-        <strong>Adaptive Questions</strong>
-        Challenges that become harder as you improve.
-      </div>
+function applyTheme(theme) {
+  const light = theme === "light";
+  document.body.classList.toggle("light", light);
+  themeLabel.textContent = light ? "Dark mode" : "Light mode";
+  themeColor.content = light ? "#f7f9f8" : "#080d1b";
 
-      <div class="feature">
-        <strong>Learn by Understanding</strong>
-        Examples, reasoning and useful practice.
-      </div>
-    </section>
+  try {
+    localStorage.setItem("edubridge-theme", theme);
+  } catch (error) {}
+}
 
-  </main>
+let savedTheme = "dark";
+try {
+  savedTheme = localStorage.getItem("edubridge-theme") || "dark";
+} catch (error) {}
 
-  <footer>
-    Edu AI · Understand more by exploring more.
-  </footer>
+applyTheme(savedTheme);
 
-  <script>
-    let selectedSubject = "";
+toggle.addEventListener("click", () => {
+  applyTheme(
+    document.body.classList.contains("light") ? "dark" : "light"
+  );
+});
 
-    function chooseSubject(subject, button) {
-      selectedSubject = subject;
+const subjects = document.querySelectorAll(".subject");
+const subjectPill = document.getElementById("subjectPill");
+const introText = document.getElementById("introText");
+const mascot = document.getElementById("mascot");
 
-      document.querySelectorAll(".subject").forEach(card => {
-        card.classList.remove("selected");
-      });
-
-      button.classList.add("selected");
-
-      document.getElementById("selectedTitle").textContent =
-        subject + " selected!";
-
-      document.getElementById("continuePanel").style.display = "block";
-
-      document.getElementById("continuePanel").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-    }
-
-    function beginDiagnostic() {
-      if (!selectedSubject) return;
-
-      alert(
-        "The " + selectedSubject +
-        " diagnostic is the next feature we're building!"
-      );
-    }
-  </script>
-
-</body>
-</html>
+const subjectDescriptions = {
+  Mathematics: "I'm he
