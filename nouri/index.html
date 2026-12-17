@@ -2,302 +2,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nouri - EduBridge</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edu AI - EduBridge</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f8f6;
-  color: #20352b;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6ff;
+      color: #172554;
+      min-height: 100vh;
+    }
 
-header {
-  background: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e5ece7;
-}
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 7%;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
 
-.logo {
-  color: #23845b;
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 27px;
+      font-weight: 800;
+      color: #172554;
+    }
 
-.back {
-  color: #23845b;
-  text-decoration: none;
-  font-weight: bold;
-}
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      position: relative;
+      box-shadow: 0 5px 15px #2563eb35;
+    }
 
-.container {
-  flex: 1;
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 25px 18px;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
+    .logo span {
+      position: absolute;
+      font-size: 17px;
+      top: -9px;
+      right: -7px;
+    }
 
-.welcome {
-  text-align: center;
-  margin: auto 0 30px;
-}
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 3px;
+    }
 
-.avatar {
-  width: 65px;
-  height: 65px;
-  background: #dff2e6;
-  color: #23845b;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  margin: 0 auto 18px;
-}
+    header a {
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
 
-.welcome h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 22px;
+    }
 
-.welcome p {
-  color: #718078;
-  line-height: 1.6;
-}
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 35px;
+      padding: 35px 20px 55px;
+      text-align: left;
+    }
 
-.suggestions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
+    .mascot {
+      width: 155px;
+      height: 155px;
+      min-width: 155px;
+      border-radius: 42px;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      display: grid;
+      place-items: center;
+      font-size: 83px;
+      box-shadow: 0 12px 30px #1e40af18;
+      position: relative;
+    }
 
-.suggestion {
-  background: white;
-  border: 1px solid #e2ebe5;
-  border-radius: 12px;
-  padding: 15px;
-  text-align: left;
-  cursor: pointer;
-  color: #40564a;
-  font-size: 14px;
-}
+    .mascot .cap {
+      position: absolute;
+      top: -20px;
+      right: -12px;
+      font-size: 39px;
+    }
 
-.suggestion:hover {
-  border-color: #23845b;
-}
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      margin-bottom: 12px;
+    }
 
-.chat {
-  display: none;
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 0 20px;
-  min-height: 180px;
-}
+    .hero h1 span {
+      color: #2563eb;
+    }
 
-.message {
-  max-width: 85%;
-  padding: 13px 16px;
-  border-radius: 14px;
-  margin-bottom: 14px;
-  line-height: 1.6;
-  font-size: 15px;
-  white-space: pre-wrap;
-}
+    .hero p {
+      color: #475569;
+      font-size: 18px;
+      line-height: 1.6;
+    }
 
-.user {
-  background: #23845b;
-  color: white;
-  margin-left: auto;
-  border-bottom-right-radius: 4px;
-}
+    .section-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
 
-.assistant {
-  background: white;
-  border: 1px solid #e5ece7;
-  color: #40564a;
-  margin-right: auto;
-  border-bottom-left-radius: 4px;
-}
+    .section-title h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
 
-.input-area {
-  background: white;
-  border: 1px solid #dfe8e2;
-  border-radius: 16px;
-  padding: 10px;
-  display: flex;
-  gap: 10px;
-  box-shadow: 0 4px 18px #00000008;
-}
+    .section-title p {
+      color: #64748b;
+    }
 
-textarea {
-  flex: 1;
-  border: none;
-  outline: none;
-  resize: none;
-  font-family: inherit;
-  font-size: 15px;
-  padding: 10px;
-  min-height: 42px;
-  max-height: 120px;
-}
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
 
-.send {
-  background: #23845b;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 0 18px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-}
+    .subject {
+      border: 2px solid transparent;
+      border-radius: 22px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 220px;
+      background: white;
+      color: #172554;
+      box-shadow: 0 7px 20px #1725540b;
+    }
 
-.send:hover {
-  background: #196b48;
-}
+    .subject:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px #17255418;
+    }
 
-.note {
-  text-align: center;
-  font-size: 11px;
-  color: #89968e;
-  margin-top: 12px;
-}
+    .subject.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
 
-footer {
-  text-align: center;
-  padding: 15px;
-  font-size: 12px;
-  color: #89968e;
-}
+    .subject .symbol {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
 
-@media(max-width:500px) {
-  .suggestions {
-    grid-template-columns: 1fr;
-  }
+    .subject h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
 
-  .welcome h1 {
-    font-size: 27px;
-  }
-}
-</style>
+    .subject p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .continue {
+      margin: 30px auto 0;
+      max-width: 700px;
+      padding: 25px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #2563eb, #312e81);
+      color: white;
+      text-align: center;
+      display: none;
+    }
+
+    .continue h2 {
+      margin-bottom: 10px;
+    }
+
+    .continue p {
+      color: #dbeafe;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .start-button {
+      border: 0;
+      border-radius: 30px;
+      padding: 13px 27px;
+      background: white;
+      color: #1d4ed8;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .start-button:hover {
+      background: #dbeafe;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 55px;
+    }
+
+    .feature {
+      background: white;
+      padding: 20px;
+      border-radius: 17px;
+      text-align: center;
+      color: #334155;
+      font-size: 14px;
+      box-shadow: 0 5px 18px #17255408;
+    }
+
+    .feature strong {
+      display: block;
+      color: #1d4ed8;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      .subjects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .subjects {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a class="logo" href="../">EduBridge</a>
-  <a class="back" href="../">← Home</a>
-</header>
+  <header>
+    <div class="brand">
+      <div class="logo">😎<span>🎓</span></div>
+      <div>
+        Edu AI
+        <small>Learn • Practice • Excel</small>
+      </div>
+    </div>
 
-<main class="container">
+    <a href="../">← EduBridge Home</a>
+  </header>
 
-  <section class="welcome" id="welcome">
-    <div class="avatar">✦</div>
-    <h1>Hi, I'm Nouri.</h1>
-    <p>Your learning companion.<br>
-    What would you like to understand today?</p>
-  </section>
+  <main>
 
-  <section class="suggestions" id="suggestions">
-    <button class="suggestion" onclick="choose('Explain Newton’s three laws of motion.')">
-      Explain Newton's laws
-    </button>
+    <section class="hero">
+      <div class="mascot">
+        😎
+        <span class="cap">🎓</span>
+      </div>
 
-    <button class="suggestion" onclick="choose('How do black holes work?')">
-      How do black holes work?
-    </button>
+      <div>
+        <h1>Hi, I'm <span>Edu AI!</span></h1>
+        <p>Your smart learning companion.</p>
+        <p>Choose a subject and let's start learning!</p>
+      </div>
+    </section>
 
-    <button class="suggestion" onclick="choose('Teach me about chemical reactions.')">
-      Chemical reactions
-    </button>
+    <section>
+      <div class="section-title">
+        <h2>What would you like to learn?</h2>
+        <p>Choose a subject to begin your learning journey.</p>
+      </div>
 
-    <button class="suggestion" onclick="choose('Help me understand algebra.')">
-      Learn algebra
-    </button>
-  </section>
+      <div class="subjects">
 
-  <section class="chat" id="chat"></section>
+        <button class="subject" onclick="chooseSubject('Mathematics', this)">
+          <div class="symbol">📐</div>
+          <h3>Mathematics</h3>
+          <p>Numbers, algebra and problem-solving.</p>
+        </button>
 
-  <div class="input-area">
-    <textarea id="question" placeholder="Ask Nouri anything..." rows="1"></textarea>
-    <button class="send" onclick="sendMessage()">Send</button>
-  </div>
+        <button class="subject" onclick="chooseSubject('Physics', this)">
+          <div class="symbol">⚛️</div>
+          <h3>Physics</h3>
+          <p>Motion, energy and the universe.</p>
+        </button>
 
-  <p class="note">Nouri's AI connection is not active yet.</p>
+        <button class="subject" onclick="chooseSubject('Chemistry', this)">
+          <div class="symbol">🧪</div>
+          <h3>Chemistry</h3>
+          <p>Atoms, reactions and matter.</p>
+        </button>
 
-</main>
+        <button class="subject" onclick="chooseSubject('Biology', this)">
+          <div class="symbol">🧬</div>
+          <h3>Biology</h3>
+          <p>Life, cells and living organisms.</p>
+        </button>
 
-<footer>EduBridge · Understand more by exploring more.</footer>
+      </div>
+    </section>
 
-<script>
-const question = document.getElementById("question");
-const chat = document.getElementById("chat");
-const welcome = document.getElementById("welcome");
-const suggestions = document.getElementById("suggestions");
+    <section class="continue" id="continuePanel">
+      <h2 id="selectedTitle">Mathematics selected!</h2>
+      <p>
+        Your next step is a diagnostic test.
+        Edu AI will use it to estimate your strengths
+        and identify topics that need more practice.
+      </p>
+      <button class="start-button" onclick="beginDiagnostic()">
+        Continue →
+      </button>
+    </section>
 
-function choose(text) {
-  question.value = text;
-  sendMessage();
-}
+    <section class="features">
+      <div class="feature">
+        <strong>Personalized Learning</strong>
+        Explanations adapted to your understanding.
+      </div>
 
-function addMessage(text, type) {
-  const message = document.createElement("div");
-  message.className = "message " + type;
-  message.textContent = text;
-  chat.appendChild(message);
-  chat.scrollTop = chat.scrollHeight;
-}
+      <div class="feature">
+        <strong>Adaptive Questions</strong>
+        Challenges that become harder as you improve.
+      </div>
 
-function sendMessage() {
-  const text = question.value.trim();
+      <div class="feature">
+        <strong>Learn by Understanding</strong>
+        Examples, reasoning and useful practice.
+      </div>
+    </section>
 
-  if (!text) return;
+  </main>
 
-  welcome.style.display = "none";
-  suggestions.style.display = "none";
-  chat.style.display = "block";
+  <footer>
+    Edu AI · Understand more by exploring more.
+  </footer>
 
-  addMessage(text, "user");
+  <script>
+    let selectedSubject = "";
 
-  addMessage(
-    "Thanks for your question! My AI connection is still being built. Soon, I'll be able to explain concepts, give examples and help you practise.",
-    "assistant"
-  );
+    function chooseSubject(subject, button) {
+      selectedSubject = subject;
 
-  question.value = "";
-  question.style.height = "42px";
-}
+      document.querySelectorAll(".subject").forEach(card => {
+        card.classList.remove("selected");
+      });
 
-question.addEventListener("keydown", function(event) {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-});
+      button.classList.add("selected");
 
-question.addEventListener("input", function() {
-  question.style.height = "42px";
-  question.style.height = Math.min(question.scrollHeight, 120) + "px";
-});
-</script>
+      document.getElementById("selectedTitle").textContent =
+        subject + " selected!";
+
+      document.getElementById("continuePanel").style.display = "block";
+
+      document.getElementById("continuePanel").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    function beginDiagnostic() {
+      if (!selectedSubject) return;
+
+      alert(
+        "The " + selectedSubject +
+        " diagnostic is the next feature we're building!"
+      );
+    }
+  </script>
 
 </body>
 </html>
