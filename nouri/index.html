@@ -4,1012 +4,686 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
 <title>Edu AI — EduBridge</title>
 
 <style>
 :root {
-  color-scheme: dark;
-  --bg:#080d1b;
-  --panel:#111a30;
-  --panel2:#18243d;
-  --text:#f4f5ff;
-  --muted:#a0abc4;
-  --border:#2c3b5b;
-  --purple:#a58aff;
-  --blue:#68b5ff;
-  --header:#080d1bee;
-  --shadow:#0004;
+  --bg:#0b1020;
+  --panel:#141b30;
+  --panel2:#1b2440;
+  --text:#f3f5ff;
+  --muted:#a1abc5;
+  --border:rgba(255,255,255,.09);
+  --accent:#9b8cff;
+  --blue:#73baff;
+  --green:#76dfb0;
+  --pink:#ed9bc9;
+  --shadow:0 18px 55px rgba(0,0,0,.22);
 }
-
 body.light {
-  color-scheme:light;
-  --bg:#f7f9f8;
+  --bg:#f7f8fc;
   --panel:#ffffff;
-  --panel2:#f2efff;
-  --text:#292b43;
-  --muted:#74758e;
-  --border:#e7e1f1;
-  --purple:#9676cf;
-  --blue:#659bd9;
-  --header:#f9fbf9ee;
-  --shadow:#8070a51a;
+  --panel2:#f0efff;
+  --text:#25243a;
+  --muted:#77758d;
+  --border:rgba(70,60,110,.12);
+  --accent:#9278e9;
+  --blue:#72aeea;
+  --green:#77cba7;
+  --pink:#e99bc4;
+  --shadow:0 18px 45px rgba(80,70,120,.09);
 }
-
-*{box-sizing:border-box}
-
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
-  min-height:100vh;
-  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
   color:var(--text);
-  background:
-    radial-gradient(ellipse at 90% 0%,#29205b44,transparent 40%),
-    radial-gradient(ellipse at 0% 80%,#102e4b44,transparent 40%),
-    var(--bg);
-  transition:background .3s,color .3s;
+  font-family:Inter,Arial,sans-serif;
+  transition:background .25s,color .25s;
 }
-
-body.light{
-  background:
-    radial-gradient(ellipse at 5% 5%,#d9f2e3aa,transparent 38%),
-    radial-gradient(ellipse at 90% 12%,#eadfffaa,transparent 38%),
-    radial-gradient(ellipse at 85% 85%,#ffe2ed88,transparent 35%),
-    radial-gradient(ellipse at 10% 85%,#dceeff88,transparent 35%),
-    var(--bg);
-}
-
-a{text-decoration:none;color:inherit}
-button{font:inherit}
-
-header{
+button,input {font:inherit}
+button {cursor:pointer}
+header {
+  height:72px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
   position:sticky;
   top:0;
-  z-index:20;
-  background:var(--header);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+  z-index:10;
 }
-
-.nav{
-  max-width:1250px;
-  margin:auto;
-  padding:17px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-
-.brand{
-  font-size:22px;
-  font-weight:850;
-  letter-spacing:-1px;
-}
-
-.brand span{color:var(--blue)}
-
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-.nav-right a{
-  font-size:13px;
+.brand {font-size:21px;font-weight:800;letter-spacing:-.7px}
+.brand span {color:var(--accent)}
+nav {display:flex;align-items:center;gap:25px}
+nav a {
   color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
 }
-
-.nav-right a:hover{color:var(--text)}
-
-.theme-toggle{
+nav a:hover {color:var(--text)}
+.theme {
   border:1px solid var(--border);
-  background:var(--panel);
   color:var(--text);
+  background:var(--panel);
   padding:9px 13px;
-  border-radius:30px;
-  cursor:pointer;
-  font-size:12px;
-}
-
-.layout{
-  max-width:1250px;
-  margin:auto;
-  padding:35px 5% 60px;
-}
-
-.welcome{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
-  margin-bottom:30px;
-}
-
-.eyebrow{
-  color:var(--purple);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-h1{
-  font-size:clamp(30px,4vw,43px);
-  letter-spacing:-1.8px;
-  margin:10px 0;
-}
-
-.gradient{
-  background:linear-gradient(100deg,var(--blue),var(--purple));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  margin:0;
-}
-
-.workspace{
-  display:grid;
-  grid-template-columns:280px minmax(0,1fr);
-  gap:20px;
-  align-items:start;
-}
-
-.sidebar,.main-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 12px 35px var(--shadow);
-}
-
-.sidebar{padding:20px}
-
-.side-title{
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:1px;
-  font-weight:800;
-  margin:0 0 15px;
-}
-
-.subject-list{
-  display:grid;
-  gap:9px;
-}
-
-.subject{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  width:100%;
-  padding:13px;
-  border:1px solid transparent;
   border-radius:12px;
-  background:var(--panel2);
-  color:var(--text);
-  cursor:pointer;
-  text-align:left;
-  transition:.2s;
 }
-
-.subject:hover{
-  transform:translateX(3px);
-  border-color:var(--purple);
-}
-
-.subject.active{
-  border-color:var(--purple);
-  background:linear-gradient(110deg,#8b72db24,#5b9fe724);
-  box-shadow:inset 3px 0 var(--purple);
-}
-
-.subject-icon{
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  font-size:18px;
-  background:#9b86e522;
-}
-
-.subject-name{
-  font-size:13px;
-  font-weight:700;
-}
-
-.subject-desc{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:4px;
-}
-
-.side-divider{
-  height:1px;
-  background:var(--border);
-  margin:23px 0;
-}
-
-.diagnostic-card{
-  padding:17px;
-  border:1px solid #8c77c855;
-  border-radius:15px;
-  background:linear-gradient(145deg,#8e78d51b,#68b5ff0d);
-}
-
-.diagnostic-card h3{
-  font-size:15px;
-  margin:0 0 8px;
-}
-
-.diagnostic-card p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-  margin:0 0 15px;
-}
-
-.small-btn{
-  width:100%;
-  padding:11px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(110deg,#438fe9,#8064e6);
-  color:white;
-  font-weight:700;
-  font-size:12px;
-  cursor:pointer;
-}
-
-.small-btn:hover{filter:brightness(1.1)}
-
-.main-panel{
-  min-height:660px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-}
-
-.panel-top{
-  padding:17px 22px;
-  border-bottom:1px solid var(--border);
+main {max-width:1200px;margin:auto;padding:45px 5% 80px}
+.topline {
   display:flex;
   align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:28px;
+}
+.topline a {color:var(--muted);text-decoration:none}
+.hero {
+  display:flex;
   justify-content:space-between;
-  gap:12px;
-}
-
-.tutor-identity{
-  display:flex;
   align-items:center;
-  gap:12px;
+  gap:30px;
+  margin-bottom:35px;
 }
-
-.mini-avatar{
-  width:39px;
-  height:39px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#d0c3ff,#8064e6,#302b83);
-  display:grid;
-  place-items:center;
-  box-shadow:0 0 18px #9276ff55;
-}
-
-.mini-avatar span{
-  width:15px;
-  height:8px;
-  border-radius:50%;
-  background:white;
-  box-shadow:8px 0 0 white;
-}
-
-.tutor-name{
-  font-weight:800;
-  font-size:14px;
-}
-
-.online{
-  display:block;
-  font-size:10px;
-  color:#62c99a;
-  margin-top:4px;
-}
-
-.panel-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.pill{
-  border:1px solid var(--border);
+h1 {font-size:clamp(32px,5vw,49px);margin:0 0 12px;letter-spacing:-1.8px}
+.subtitle {color:var(--muted);line-height:1.7;max-width:570px;margin:0}
+.pill {
+  display:inline-block;
+  color:var(--accent);
+  background:rgba(155,140,255,.12);
+  padding:7px 12px;
   border-radius:30px;
-  padding:7px 10px;
-  font-size:10px;
-  color:var(--muted);
-}
-
-.chat-content{
-  flex:1;
-  padding:28px;
-  display:flex;
-  flex-direction:column;
-}
-
-.intro{
-  display:flex;
-  align-items:center;
-  gap:24px;
-  margin:12px auto 25px;
-  max-width:550px;
-  width:100%;
-}
-
-.mascot-area{
-  width:150px;
-  height:145px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  position:relative;
-}
-
-.mascot{
-  width:125px;
-  height:120px;
-  border-radius:48% 52% 42% 58% / 47% 44% 56% 53%;
-  background:linear-gradient(145deg,#d0c3ff,#9879f2 38%,#5945c2 76%,#302b83);
-  box-shadow:
-    0 0 45px #9276ff88,
-    inset -12px -15px 25px #33277a88,
-    inset 8px 8px 18px #ffffff55;
-  display:grid;
-  place-items:center;
-  animation:float 4s ease-in-out infinite;
-  position:relative;
-}
-
-.mascot:before{
-  content:"";
-  position:absolute;
-  width:30px;
-  height:25px;
-  top:12px;
-  left:18px;
-  border-radius:50%;
-  background:#ffffff66;
-  filter:blur(10px);
-}
-
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(-2deg)}
-  50%{transform:translateY(-9px) rotate(2deg)}
-}
-
-.face{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  position:relative;
-  z-index:2;
-}
-
-.brows{
-  display:flex;
-  gap:24px;
-  margin-bottom:4px;
-}
-
-.brow{
-  width:20px;
-  height:5px;
-  border-radius:50%;
-  background:#392b82;
-  transform:rotate(-7deg);
-  transition:.2s;
-}
-
-.brow:last-child{transform:rotate(7deg)}
-
-.eyes{
-  display:flex;
-  gap:13px;
-}
-
-.eye{
-  width:34px;
-  height:40px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#fff,#d8eaff);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  box-shadow:0 0 12px #b7eaff77;
-  transition:.2s;
-}
-
-.pupil{
-  width:16px;
-  height:21px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#75f4ff,#2689ce 45%,#132a67);
-  position:relative;
-  transition:.2s;
-}
-
-.pupil:after{
-  content:"";
-  position:absolute;
-  width:6px;
-  height:6px;
-  top:3px;
-  left:3px;
-  border-radius:50%;
-  background:white;
-}
-
-.mouth{
-  width:19px;
-  height:8px;
-  margin-top:10px;
-  border-bottom:3px solid #382c83;
-  border-radius:0 0 20px 20px;
-  transition:.2s;
-}
-
-.mascot.correct .eye{
-  height:43px;
-  width:37px;
-}
-
-.mascot.correct .brow{
-  transform:translateY(-4px) rotate(-12deg);
-}
-
-.mascot.correct .mouth{
-  width:24px;
-  height:12px;
-}
-
-.mascot.thinking .brow:first-child{
-  transform:translateY(-5px) rotate(-18deg);
-}
-
-.mascot.thinking .brow:last-child{
-  transform:translateY(2px) rotate(18deg);
-}
-
-.mascot.thinking .pupil{
-  transform:translate(-3px,-5px);
-}
-
-.mascot.thinking .mouth{
-  width:9px;
-  height:4px;
-  border:3px solid #382c83;
-  border-radius:50%;
-}
-
-.mascot.incorrect .brow:first-child{
-  transform:translateY(-4px) rotate(12deg);
-}
-
-.mascot.incorrect .brow:last-child{
-  transform:translateY(-4px) rotate(-12deg);
-}
-
-.mascot.incorrect .pupil{
-  transform:translateX(3px);
-}
-
-.mascot.incorrect .mouth{
-  width:13px;
-  height:5px;
-  border-bottom:3px solid #382c83;
-  border-radius:50%;
-}
-
-.intro-copy h2{
-  font-size:22px;
-  margin:0 0 8px;
-  letter-spacing:-.5px;
-}
-
-.intro-copy p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-  margin:0;
-}
-
-.chat-message{
-  max-width:560px;
-  width:100%;
-  margin:0 auto 14px;
-  padding:16px;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  border-radius:15px;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.chat-message strong{
-  display:block;
-  margin-bottom:5px;
-}
-
-.chat-message p{
-  color:var(--muted);
-  margin:0;
-}
-
-.chat-message.user{
-  margin-left:auto;
-  max-width:75%;
-  background:linear-gradient(110deg,#438fe933,#8064e633);
-}
-
-.chat-message.notice{
-  border-color:#d4b97866;
-  background:#d4b97812;
-}
-
-.suggestions{
-  max-width:560px;
-  width:100%;
-  margin:8px auto 20px;
-}
-
-.suggestions-title{
   font-size:11px;
-  color:var(--muted);
-  margin-bottom:10px;
+  font-weight:700;
+  margin-bottom:15px;
 }
-
-.suggestion-list{
+.subjects {
   display:flex;
   flex-wrap:wrap;
-  gap:8px;
-}
-
-.suggestion{
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:var(--text);
-  padding:10px 12px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:11px;
-  transition:.2s;
-}
-
-.suggestion:hover{
-  border-color:var(--purple);
-  background:var(--panel2);
-}
-
-.chat-area{
-  margin-top:auto;
-  padding:17px 22px 20px;
-  border-top:1px solid var(--border);
-}
-
-.chat-form{
-  display:flex;
   gap:10px;
-  padding:8px;
-  background:var(--panel2);
+  margin:28px 0;
+}
+.subject {
   border:1px solid var(--border);
-  border-radius:15px;
-}
-
-.chat-form input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:var(--text);
-  padding:8px;
-  font-size:13px;
-}
-
-.chat-form input::placeholder{color:var(--muted)}
-
-.send{
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:11px;
-  background:linear-gradient(110deg,#438fe9,#8064e6);
-  color:white;
-  cursor:pointer;
-  font-size:19px;
-}
-
-.chat-note{
+  background:var(--panel);
   color:var(--muted);
-  font-size:10px;
-  text-align:center;
-  margin:11px 0 0;
+  padding:11px 17px;
+  border-radius:13px;
 }
-
-.empty-state{
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
+.subject.active {
+  background:rgba(155,140,255,.15);
+  color:var(--accent);
+  border-color:var(--accent);
 }
-
-.modal-backdrop{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:#050816bb;
-  backdrop-filter:blur(7px);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+.workspace {
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:22px;
+  align-items:start;
 }
-
-.modal-backdrop.show{display:flex}
-
-.modal{
-  width:min(470px,100%);
-  padding:27px;
+.side,.maincard {
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 20px 70px #0005;
+  border-radius:23px;
+  box-shadow:var(--shadow);
 }
-
-.modal h2{
-  font-size:23px;
-  margin:0 0 10px;
+.side {padding:23px;text-align:center}
+.side h3 {margin:12px 0 6px}
+.side p {font-size:12px;color:var(--muted);line-height:1.6}
+.maincard {padding:30px;min-height:480px}
+.section-label {
+  font-size:11px;
+  color:var(--accent);
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
 }
-
-.modal p{
+h2 {font-size:25px;margin:10px 0}
+.description {color:var(--muted);line-height:1.7;font-size:14px}
+.primary {
+  border:0;
+  color:#fff;
+  background:linear-gradient(110deg,#8875e9,#6ba9e9);
+  padding:14px 22px;
+  border-radius:13px;
+  font-weight:700;
+  margin-top:18px;
+}
+.primary:hover {filter:brightness(1.08);transform:translateY(-1px)}
+.secondary {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  padding:12px 18px;
+  border-radius:12px;
+}
+.mascot {
+  width:130px;
+  height:130px;
+  margin:4px auto 15px;
+  border-radius:43% 57% 49% 51%;
+  position:relative;
+  background:linear-gradient(145deg,#a99aff,#637ee9 65%,#62b9ed);
+  box-shadow:0 12px 35px rgba(110,105,230,.3),inset -9px -10px 20px rgba(35,50,140,.2);
+  animation:float 4s ease-in-out infinite;
+}
+.mascot:before {
+  content:"";
+  position:absolute;
+  width:27px;height:17px;
+  border-radius:50%;
+  background:rgba(255,255,255,.22);
+  top:17px;left:23px;
+  transform:rotate(-35deg);
+}
+.eyes {
+  position:absolute;
+  top:44px;
+  left:29px;
+  display:flex;
+  gap:27px;
+}
+.eye {
+  width:19px;height:25px;
+  background:#fff;
+  border-radius:50%;
+  position:relative;
+  box-shadow:0 2px 4px rgba(0,0,0,.12);
+}
+.pupil {
+  width:9px;height:13px;
+  border-radius:50%;
+  background:#263052;
+  position:absolute;
+  left:6px;top:7px;
+}
+.brows {
+  position:absolute;
+  top:33px;
+  left:29px;
+  display:flex;
+  gap:25px;
+}
+.brow {
+  width:20px;height:5px;
+  border-radius:8px;
+  background:#414c91;
+  transform:rotate(-8deg);
+}
+.mouth {
+  position:absolute;
+  width:19px;height:8px;
+  border-bottom:3px solid #414c91;
+  border-radius:0 0 20px 20px;
+  left:56px;top:83px;
+}
+.mascot.thinking .pupil {transform:translate(-3px,-5px)}
+.mascot.thinking .brow:first-child {transform:rotate(15deg)}
+.mascot.correct .brow {transform:translateY(-5px) rotate(-8deg)}
+.mascot.correct .mouth {height:12px}
+.mascot.incorrect {transform:rotate(-5deg)}
+.mascot.incorrect .brow:first-child {transform:rotate(18deg) translateY(-3px)}
+.mascot.incorrect .brow:last-child {transform:rotate(-18deg)}
+.mascot.incorrect .mouth {border-bottom:0;border-top:3px solid #414c91;border-radius:50%}
+.mascot.celebrate {animation:celebrate .55s ease-in-out infinite alternate}
+.mascot.celebrate .brow {transform:translateY(-5px)}
+.mascot.celebrate .mouth {height:15px}
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+@keyframes celebrate {
+  from {transform:translateY(0) rotate(-4deg)}
+  to {transform:translateY(-12px) rotate(4deg)}
+}
+.speech {
+  background:var(--panel2);
+  border-radius:14px;
+  padding:12px;
+  font-size:12px;
   color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+  line-height:1.5;
 }
-
-.tier{
+.progress-head {
   display:flex;
   justify-content:space-between;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
+  color:var(--muted);
   font-size:12px;
+  margin:22px 0 9px;
 }
-
-.tier:last-of-type{border:0}
-
-.tier span:last-child{
-  color:var(--purple);
-  font-weight:800;
+.progress {
+  width:100%;
+  height:7px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
 }
-
-.modal-buttons{
-  display:flex;
-  gap:10px;
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--blue));
+  transition:width .3s;
+}
+.tags {display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.tag {
+  background:var(--panel2);
+  color:var(--muted);
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:11px;
+}
+.question {font-size:20px;line-height:1.55;margin:12px 0 22px}
+.options {display:grid;gap:11px}
+.option {
+  width:100%;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--panel);
+  color:var(--text);
+  padding:15px 16px;
+  transition:.15s;
+}
+.option:hover {border-color:var(--accent);background:var(--panel2)}
+.option.selected {border-color:var(--accent);background:rgba(155,140,255,.12)}
+.option.correct-answer {border-color:var(--green);background:rgba(118,223,176,.12)}
+.option.wrong-answer {border-color:#e88c9c;background:rgba(232,140,156,.1)}
+.option:disabled {cursor:default}
+.feedback {
+  display:none;
   margin-top:20px;
+  border-radius:14px;
+  padding:17px;
+  background:var(--panel2);
+  line-height:1.65;
+  font-size:13px;
 }
-
-.modal-buttons button{
-  flex:1;
-  padding:12px;
-  border-radius:10px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:700;
+.feedback.show {display:block}
+.feedback strong {display:block;margin-bottom:5px}
+.actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:22px;
 }
-
-.close-btn{
+.small-note {font-size:11px;color:var(--muted);line-height:1.6}
+.result-score {font-size:48px;font-weight:800;margin:15px 0}
+.result-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:22px 0;
+}
+.result-box {
+  padding:16px;
+  background:var(--panel2);
+  border-radius:14px;
+}
+.result-box strong {display:block;font-size:22px;margin-bottom:5px}
+.result-box span {font-size:11px;color:var(--muted)}
+.topic-row {margin:16px 0}
+.topic-top {display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.topic-bar {height:7px;border-radius:20px;background:var(--panel2);overflow:hidden}
+.topic-bar div {height:100%;background:var(--green)}
+.chatbox {margin-top:25px;border-top:1px solid var(--border);padding-top:20px}
+.chatbox h3 {font-size:15px}
+.chatrow {display:flex;gap:9px;margin-top:12px}
+.chatrow input {
+  min-width:0;flex:1;
   border:1px solid var(--border);
   background:var(--panel2);
   color:var(--text);
+  padding:13px;
+  border-radius:12px;
 }
-
-@media(max-width:850px){
-  .workspace{grid-template-columns:1fr}
-  .sidebar{order:2}
-  .main-panel{order:1}
-  .subject-list{grid-template-columns:repeat(2,1fr)}
-  .welcome{align-items:flex-start}
+.chatrow button {
+  border:0;border-radius:12px;
+  background:var(--accent);color:#fff;
+  padding:0 16px;
 }
-
-@media(max-width:560px){
-  .nav{flex-wrap:wrap}
-  .nav-right{gap:12px}
-  .nav-right a{font-size:11px}
-  .layout{padding:25px 4% 45px}
-  .welcome{display:block}
-  .intro{flex-direction:column;text-align:center;gap:10px}
-  .chat-content{padding:20px 14px}
-  .mascot-area{height:135px}
-  .panel-top{padding:14px}
-  .pill{display:none}
-  .chat-area{padding:13px}
-  .subject-list{grid-template-columns:1fr 1fr}
-  .subject{padding:10px}
-  .subject-desc{font-size:9px}
+.chat-response {font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.hidden {display:none!important}
+footer {text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:760px) {
+  header {padding:0 5%;height:65px}
+  nav {gap:12px}
+  nav a {font-size:11px}
+  .workspace {grid-template-columns:1fr}
+  .side {display:flex;align-items:center;text-align:left;gap:15px;padding:15px}
+  .mascot {width:85px;height:85px;min-width:85px;margin:0}
+  .eyes {transform:scale(.7);transform-origin:top left;top:29px;left:19px;gap:20px}
+  .brows {transform:scale(.7);transform-origin:top left;top:22px;left:19px;gap:19px}
+  .mouth {transform:scale(.7);transform-origin:top left;left:37px;top:55px}
+  .maincard {padding:22px}
+  .hero {align-items:flex-start}
+  .result-grid {grid-template-columns:1fr}
 }
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+@media(max-width:440px) {
+  nav a:nth-child(3) {display:none}
+  main {padding-top:30px}
+  .question {font-size:18px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="nav">
-    <a href="../" class="brand">Edu<span>Bridge</span></a>
-
-    <div class="nav-right">
-      <a href="../">Home</a>
-      <a href="../whatif/">What If?</a>
-      <a href="../discover/">Discover</a>
-
-      <button class="theme-toggle" id="themeToggle">
-        ☀ <span id="themeLabel">Light mode</span>
-      </button>
-    </div>
-  </div>
+  <div class="brand">Edu<span>Bridge</span></div>
+  <nav>
+    <a href="../">Home</a>
+    <a href="../whatif/">What If?</a>
+    <a href="../discover/">Discover</a>
+    <button class="theme" id="themeToggle">☀️</button>
+  </nav>
 </header>
 
-<main class="layout">
+<main>
+  <div class="topline">
+    <a href="../">EduBridge</a> / <span>Edu AI</span>
+  </div>
 
-  <section class="welcome">
+  <section class="hero">
     <div>
-      <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
-      <h1>Meet <span class="gradient">Edu AI.</span></h1>
+      <div class="pill">YOUR PERSONAL LEARNING SPACE</div>
+      <h1>Meet Edu AI.</h1>
       <p class="subtitle">
-        Ask questions, explore ideas, and understand things
-        beyond memorization.
+        Learn through questions, explore difficult ideas, and understand
+        the reasoning behind every answer.
       </p>
     </div>
   </section>
 
+  <div class="subjects">
+    <button class="subject active" data-subject="Mathematics">Mathematics</button>
+    <button class="subject" data-subject="Physics">Physics</button>
+    <button class="subject" data-subject="Chemistry">Chemistry</button>
+    <button class="subject" data-subject="Biology">Biology</button>
+  </div>
+
   <section class="workspace">
-
-    <aside class="sidebar">
-
-      <p class="side-title">CHOOSE A SUBJECT</p>
-
-      <div class="subject-list">
-
-        <button class="subject active" data-subject="Mathematics">
-          <span class="subject-icon">∑</span>
-          <span>
-            <span class="subject-name">Mathematics</span>
-            <span class="subject-desc">Numbers and reasoning</span>
-          </span>
-        </button>
-
-        <button class="subject" data-subject="Physics">
-          <span class="subject-icon">⚛</span>
-          <span>
-            <span class="subject-name">Physics</span>
-            <span class="subject-desc">How the universe works</span>
-          </span>
-        </button>
-
-        <button class="subject" data-subject="Chemistry">
-          <span class="subject-icon">◈</span>
-          <span>
-            <span class="subject-name">Chemistry</span>
-            <span class="subject-desc">Matter and reactions</span>
-          </span>
-        </button>
-
-        <button class="subject" data-subject="Biology">
-          <span class="subject-icon">⌬</span>
-          <span>
-            <span class="subject-name">Biology</span>
-            <span class="subject-desc">Life and living systems</span>
-          </span>
-        </button>
-
+    <aside class="side">
+      <div class="mascot" id="mascot">
+        <div class="brows">
+          <div class="brow"></div><div class="brow"></div>
+        </div>
+        <div class="eyes">
+          <div class="eye"><div class="pupil"></div></div>
+          <div class="eye"><div class="pupil"></div></div>
+        </div>
+        <div class="mouth"></div>
       </div>
-
-      <div class="side-divider"></div>
-
-      <div class="diagnostic-card">
-        <h3>Discover your level</h3>
-        <p>
-          Take a diagnostic to identify your strengths,
-          weaknesses, and areas to improve.
-        </p>
-        <button class="small-btn" id="openDiagnostic">
-          Explore diagnostic →
-        </button>
+      <div>
+        <h3>Edu AI</h3>
+        <p id="mascotSpeech">Ready when you are. Let's see what you know.</p>
       </div>
-
-      <div class="side-divider"></div>
-
-      <p class="side-title">YOUR LEARNING PATH</p>
-      <p class="subtitle" style="font-size:12px">
-        Your topic-level progress and personalized recommendations
-        will appear here as learning features are connected.
-      </p>
-
     </aside>
 
-    <section class="main-panel">
+    <section class="maincard">
+      <div id="intro">
+        <div class="section-label">PERSONALIZED LEARNING</div>
+        <h2 id="introTitle">Let's understand your mathematics.</h2>
+        <p class="description" id="introDescription">
+          Before we begin, take a short diagnostic. It will help identify
+          which topics you're comfortable with and which ones need more work.
+        </p>
 
-      <div class="panel-top">
-        <div class="tutor-identity">
-          <div class="mini-avatar"><span></span></div>
-          <div>
-            <div class="tutor-name">Edu AI</div>
-            <span class="online">Learning companion</span>
-          </div>
+        <div class="tags">
+          <span class="tag">12 questions</span>
+          <span class="tag">3 difficulty levels</span>
+          <span class="tag">Topic analysis</span>
+          <span class="tag">Explanations included</span>
         </div>
 
-        <div class="panel-actions">
-          <span class="pill" id="subjectPill">Mathematics</span>
-          <span class="pill">Tutor workspace</span>
-        </div>
-      </div>
+        <h3>How it works</h3>
+        <p class="description">
+          The diagnostic starts with foundation questions, moves into
+          practical applications, and finishes with more challenging
+          problems. You'll see an explanation after every answer.
+        </p>
 
-      <div class="chat-content" id="chatContent">
-
-        <div class="intro">
-          <div class="mascot-area">
-            <div class="mascot" id="mascot">
-              <div class="face">
-                <div class="brows">
-                  <div class="brow"></div>
-                  <div class="brow"></div>
-                </div>
-                <div class="eyes">
-                  <div class="eye"><div class="pupil"></div></div>
-                  <div class="eye"><div class="pupil"></div></div>
-                </div>
-                <div class="mouth"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="intro-copy">
-            <h2>Hey there. Ready to learn?</h2>
-            <p id="introText">
-              I'm here to help you understand mathematics,
-              from the foundations to more challenging ideas.
-              No memorizing without understanding.
-            </p>
-          </div>
-        </div>
-
-        <div class="chat-message">
-          <strong>Welcome to Edu AI.</strong>
-          <p>
-            Choose a subject, explore the diagnostic system,
-            or start by writing down a question you'd like to understand.
-          </p>
-        </div>
-
-        <div class="suggestions">
-          <div class="suggestions-title">TRY EXPLORING</div>
-          <div class="suggestion-list">
-            <button class="suggestion" data-prompt="Explain a difficult concept to me.">
-              Explain a concept
-            </button>
-            <button class="suggestion" data-prompt="Give me a challenging practice problem.">
-              Challenge me
-            </button>
-            <button class="suggestion" data-prompt="Help me understand where I am struggling.">
-              Find my weak spots
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="chat-area">
-        <form class="chat-form" id="chatForm">
-          <input
-            id="messageInput"
-            type="text"
-            placeholder="Ask Edu AI anything..."
-            autocomplete="off"
-            aria-label="Your question"
-          >
-          <button class="send" type="submit" aria-label="Send message">↑</button>
-        </form>
-        <p class="chat-note">
-          Edu AI's live AI connection is not enabled yet. This is the interface prototype.
+        <button class="primary" id="startBtn">Start diagnostic →</button>
+        <p class="small-note">
+          This first diagnostic is an initial estimate, not a permanent
+          judgment of your ability. You can retake it later.
         </p>
       </div>
 
-    </section>
+      <div id="quiz" class="hidden">
+        <div class="section-label">MATHEMATICS DIAGNOSTIC</div>
+        <div class="progress-head">
+          <span id="questionCount">Question 1 of 12</span>
+          <span id="progressPercent">8%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 
+        <div class="tags">
+          <span class="tag" id="levelTag">Foundation</span>
+          <span class="tag" id="topicTag">Rational numbers</span>
+        </div>
+
+        <div class="question" id="questionText"></div>
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="actions">
+          <span class="small-note" id="questionHint">Choose the best answer.</span>
+          <button class="primary" id="nextBtn" disabled>Check answer</button>
+        </div>
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="section-label">DIAGNOSTIC COMPLETE</div>
+        <h2>Your results</h2>
+        <p class="description" id="resultMessage"></p>
+        <div class="result-score" id="scoreText">0/12</div>
+        <div class="result-grid">
+          <div class="result-box">
+            <strong id="correctCount">0</strong>
+            <span>Correct answers</span>
+          </div>
+          <div class="result-box">
+            <strong id="accuracy">0%</strong>
+            <span>Overall accuracy</span>
+          </div>
+          <div class="result-box">
+            <strong id="topicsCount">0</strong>
+            <span>Topics assessed</span>
+          </div>
+        </div>
+
+        <h3>Topic breakdown</h3>
+        <p class="small-note">
+          Each bar represents your performance on the questions assigned
+          to that topic. Topics with only one question are early signals,
+          not definitive measurements.
+        </p>
+        <div id="topicResults"></div>
+
+        <h3>What this means</h3>
+        <p class="description" id="recommendation"></p>
+        <button class="primary" id="retakeBtn">Retake diagnostic</button>
+      </div>
+
+      <div class="chatbox">
+        <h3>Ask Edu AI</h3>
+        <p class="small-note">
+          The chat interface is currently a front-end preview. The real
+          AI response system has not been connected yet.
+        </p>
+        <div class="chatrow">
+          <input id="chatInput" placeholder="Ask a question..." />
+          <button id="chatSend">Send</button>
+        </div>
+        <div class="chat-response" id="chatResponse"></div>
+      </div>
+    </section>
   </section>
 </main>
 
-<div class="modal-backdrop" id="diagnosticModal">
-  <div class="modal">
-    <div class="eyebrow">PERSONALIZED LEARNING</div>
-    <h2>Your diagnostic journey</h2>
-    <p>
-      The diagnostic is designed to estimate your understanding
-      across the selected subject. It will adapt its difficulty
-      and identify topics that need more attention.
-    </p>
-
-    <div class="tier">
-      <span>Foundation</span>
-      <span>4 questions</span>
-    </div>
-    <div class="tier">
-      <span>Application</span>
-      <span>4 questions</span>
-    </div>
-    <div class="tier">
-      <span>Advanced</span>
-      <span>4 questions</span>
-    </div>
-
-    <p>
-      Total: 12 questions. Results will track topic-level strengths
-      and weaknesses. Questions will be added after verification
-      against the correct English-medium textbook.
-    </p>
-
-    <div class="modal-buttons">
-      <button class="close-btn" id="closeDiagnostic">Close</button>
-      <button class="small-btn" id="confirmDiagnostic">
-        Got it
-      </button>
-    </div>
-  </div>
-</div>
+<footer>EduBridge · Understand more by exploring more.</footer>
 
 <script>
-const toggle = document.getElementById("themeToggle");
-const themeLabel = document.getElementById("themeLabel");
-const themeColor = document.querySelector('meta[name="theme-color"]');
+/* Theme */
+const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
-  const light = theme === "light";
-  document.body.classList.toggle("light", light);
-  themeLabel.textContent = light ? "Dark mode" : "Light mode";
-  themeColor.content = light ? "#f7f9f8" : "#080d1b";
-
-  try {
-    localStorage.setItem("edubridge-theme", theme);
-  } catch (error) {}
+  document.body.classList.toggle("light", theme === "light");
+  themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
 }
 
 let savedTheme = "dark";
 try {
   savedTheme = localStorage.getItem("edubridge-theme") || "dark";
-} catch (error) {}
-
+} catch(e) {}
 applyTheme(savedTheme);
 
-toggle.addEventListener("click", () => {
-  applyTheme(
-    document.body.classList.contains("light") ? "dark" : "light"
-  );
+themeToggle.addEventListener("click", () => {
+  const next = document.body.classList.contains("light") ? "dark" : "light";
+  applyTheme(next);
+  try { localStorage.setItem("edubridge-theme", next); } catch(e) {}
 });
 
-const subjects = document.querySelectorAll(".subject");
-const subjectPill = document.getElementById("subjectPill");
-const introText = document.getElementById("introText");
+/* Mascot */
 const mascot = document.getElementById("mascot");
+const mascotSpeech = document.getElementById("mascotSpeech");
 
-const subjectDescriptions = {
-  Mathematics: "I'm he
+function setFace(state, message) {
+  mascot.className = "mascot " + state;
+  mascotSpeech.textContent = message;
+}
+
+/* Original diagnostic questions aligned with the verified textbook topics.
+   These are newly written questions, not copied textbook exercises. */
+const questions = [
+  {
+    level:"Foundation",
+    topic:"Rational numbers",
+    question:"Evaluate:  -3/4 + 5/6",
+    options:["1/12","-1/12","19/12","-19/12"],
+    answer:0,
+    explanation:"Use a common denominator of 12. Then -3/4 = -9/12 and 5/6 = 10/12. Their sum is 1/12."
+  },
+  {
+    level:"Foundation",
+    topic:"Powers and exponents",
+    question:"What is the value of 2⁻³?",
+    options:["-8","-1/8","1/8","8"],
+    answer:2,
+    explanation:"A negative exponent means take the reciprocal: 2⁻³ = 1/(2³) = 1/8."
+  },
+  {
+    level:"Foundation",
+    topic:"Square roots",
+    question:"Simplify √72 as much as possible.",
+    options:["6√2","8√2","3√8","12√2"],
+    answer:0,
+    explanation:"72 = 36 × 2. Therefore √72 = √36 × √2 = 6√2."
+  },
+  {
+    level:"Foundation",
+    topic:"Real numbers",
+    question:"Which statement is correct?",
+    options:[
+      "Every rational number is irrational.",
+      "Every integer is a rational number.",
+      "√2 is a rational number.",
+      "Every real number is an integer."
+    ],
+    answer:1,
+    explanation:"An integer can always be written as a fraction with denominator 1. For example, -4 = -4/1, so every integer is rational."
+  },
+  {
+    level:"Application",
+    topic:"Pythagorean theorem",
+    question:"A right-angled triangle has shorter sides of 9 cm and 12 cm. What is the length of its hypotenuse?",
+    options:["13 cm","14 cm","15 cm","18 cm"],
+    answer:2,
+    explanation:"Using a² + b² = c²: 9² + 12² = 81 + 144 = 225. Therefore c = √225 = 15 cm."
+  },
+  {
+    level:"Application",
+    topic:"Polynomials",
+    question:"Expand and simplify: (2x - 3)(x + 4)",
+    options:[
+      "2x² + 8x - 3",
+      "2x² + 5x - 12",
+      "2x² - 5x - 12",
+      "2x² + 11x + 12"
+    ],
+    answer:1,
+    explanation:"Multiply each term: 2x·x + 2x·4 - 3·x - 3·4 = 2x² + 8x - 3x - 12. Combine like terms to get 2x² + 5x - 12."
+  },
+  {
+    level:"Application",
+    topic:"Multi-step equations",
+    question:"Solve: 3(2x - 1) - 4 = x + 10",
+    options:["x = 2","x = 3","x = 17/5","x = 5"],
+    answer:2,
+    explanation:"Expand: 6x - 3 - 4 = x + 10. So 6x - 7 = x + 10. Subtract x and add 7: 5x = 17, giving x = 17/5."
+  },
+  {
+    level:"Application",
+    topic:"Inequalities",
+    question:"Solve the inequality: 2(3x - 1) ≤ 10",
+    options:["x ≤ 2","x ≥ 2","x ≤ 4","x ≥ 4"],
+    answer:0,
+    explanation:"Expand: 6x - 2 ≤ 10. Add 2: 6x ≤ 12. Divide by positive 6: x ≤ 2. The inequality sign stays the same."
+  },
+  {
+    level:"Advanced",
+    topic:"Factorisation",
+    question:"Which factorisation is equivalent to x² - 7x + 12?",
+    options:[
+      "(x - 2)(x - 6)",
+      "(x + 3)(x + 4)",
+      "(x - 3)(x - 4)",
+      "(x + 2)(x - 6)"
+    ],
+    answer:2,
+    explanation:"We need two numbers whose product is 12 and whose sum is -7. Those numbers are -3 and -4. So the expression factors into (x - 3)(x - 4)."
+  },
+  {
+    level:"Advanced",
+    topic:"Linear functions",
+    question:"A linear function is defined by y = -2x + 3. What is the value of y when x = -2?",
+    options:["-7","-1","5","7"],
+    answer:3,
+    explanation:"Substitute x = -2: y = -2(-2) + 3 = 4 + 3 = 7."
+  },
+  {
+    level:"Advanced",
+    topic:"Cylinder volume",
+    question:"A cylinder has radius 3 cm and height 5 cm. What is its volume?",
+    options:["15π cm³","30π cm³","45π cm³","90π cm³"],
+    answer:2,
+    explanation:"The volume of a cylinder is V = πr²h. Substitute r = 3 and h = 5: V = π × 9 × 5 = 45π cm³."
+  },
+  {
+    level:"Advanced",
+    topic:"Probability",
+    question:"A bag contains 3 red balls, 2 blue balls and 1 green ball. One ball is selected at random. What is the probability that it is NOT blue?",
+    options:["1/3","1/2","2/3","5/6"],
+    answer:2,
+    explanation:"There are 6 balls in total. Four are not blue: 3 red and 1 green. The probability is 4/6 = 2/3."
+  }
+];
+
+let current = 0;
+let selected = null;
+let answers = [];
+let checked = false;
+
+const intro = document.getElementById("intro");
+const quiz = document.getElementById("quiz");
+const results = document.getElementById("results");
+const questionText = document.getElementById("questionText");
+const optionsBox = document.getElementById("options");
+const feedback = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+f
