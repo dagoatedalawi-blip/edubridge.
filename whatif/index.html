@@ -1,11 +1,345 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>EduBridge What If?</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If? — EduBridge</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20243a}
+header{padding:20px 6%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:bold;color:#635bdb}
+a{text-decoration:none;color:inherit}
+.home{color:#635bdb;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:25px 22px 70px}
+.hero{margin:30px 0 35px}
+.tag{background:#eae8ff;color:#635bdb;padding:8px 13px;border-radius:20px;font-size:12px}
+h1{font-size:42px;margin:22px 0 10px}
+.hero p,.muted{color:#777b8e;line-height:1.6}
+.section-title{margin:38px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:white;border:1px solid #e9eaf1;border-radius:17px;padding:20px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #20243a12}
+.symbol{font-size:29px;margin-bottom:15px}
+.card h3{margin:0 0 9px}
+.card p{font-size:14px;line-height:1.5;color:#777b8e}
+.category{font-size:11px;color:#635bdb;font-weight:bold;text-transform:uppercase}
+button{border:0;border-radius:10px;padding:12px 17px;background:#635bdb;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#eeecff;color:#635bdb}
+input,select{font:inherit}
+.question{display:flex;gap:10px;margin-top:18px}
+.question input{flex:1;min-width:0;padding:14px;border:1px solid #dddde8;border-radius:10px}
+#experiment{display:none;background:white;border:1px solid #e9eaf1;border-radius:20px;padding:22px;margin-top:30px}
+#experiment h2{margin-top:10px}
+.visual{background:#11182e;border-radius:15px;overflow:hidden;margin:20px 0}
+canvas{display:block;width:100%;height:270px}
+.controls{background:#f7f8fc;padding:17px;border-radius:13px}
+.controls input{width:100%;accent-color:#635bdb}
+.controls label{display:block;font-weight:bold;margin-bottom:12px}
+.result{background:#eeecff;padding:15px;border-radius:12px;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:25px;color:#999;font-size:13px}
+@media(max-width:550px){h1{font-size:34px}.question{flex-direction:column}canvas{height:230px}}
+</style>
 </head>
+
 <body>
+
+<header>
+<div class="logo">EduBridge.</div>
+<a class="home" href="../">← Home</a>
+</header>
+
+<main>
+
+<section class="hero">
+<span class="tag">INTERACTIVE SCIENCE LAB</span>
 <h1>What If?</h1>
-<p>Your science experiment lab starts here.</p>
-<a href="../">Back to EduBridge Home</a>
+<p>
+What would happen if you changed the rules of the universe?
+Make predictions, experiment with variables, and discover the science behind the results.
+</p>
+</section>
+
+<section>
+<h2 class="section-title">Explore experiments</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openExperiment('orbit')">
+<div class="symbol">🪐</div>
+<span class="category">Astronomy</span>
+<h3>Planetary orbits</h3>
+<p>What happens when a planet moves faster, slower, or closer to its star?</p>
+</div>
+
+<div class="card" onclick="openExperiment('gravity')">
+<div class="symbol">🌍</div>
+<span class="category">Physics</span>
+<h3>Gravity and falling</h3>
+<p>How does changing gravity affect a falling object?</p>
+</div>
+
+<div class="card" onclick="openExperiment('projectile')">
+<div class="symbol">⚽</div>
+<span class="category">Physics</span>
+<h3>Projectile motion</h3>
+<p>Change the launch angle and see how far an object travels.</p>
+</div>
+
+<div class="card" onclick="openExperiment('pendulum')">
+<div class="symbol">⏱️</div>
+<span class="category">Physics</span>
+<h3>Pendulum motion</h3>
+<p>Discover how the length of a pendulum affects its movement.</p>
+</div>
+
+<div class="card" onclick="openExperiment('collision')">
+<div class="symbol">🔵</div>
+<span class="category">Physics</span>
+<h3>Collisions</h3>
+<p>Explore what happens when moving objects collide.</p>
+</div>
+
+<div class="card" onclick="openExperiment('light')">
+<div class="symbol">🌈</div>
+<span class="category">Light</span>
+<h3>Light and prisms</h3>
+<p>Discover how white light separates into different colours.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Create your own experiment</h2>
+<p class="muted">Have a scientific question? Enter it below to find a matching demonstration.</p>
+<div class="question">
+<input id="customQuestion" placeholder="What if Earth's gravity doubled?">
+<button onclick="createExperiment()">Explore</button>
+</div>
+<p class="muted" id="questionMessage"></p>
+</section>
+
+<section id="experiment">
+<button class="secondary" onclick="closeExperiment()">← Back to experiments</button>
+<h2 id="experimentTitle"></h2>
+<p class="muted" id="experimentDescription"></p>
+
+<div class="visual">
+<canvas id="scene" width="900" height="350"></canvas>
+</div>
+
+<div class="controls">
+<label id="controlLabel" for="variable"></label>
+<input id="variable" type="range" min="1" max="10" value="5" oninput="updateExperiment()">
+<p id="controlValue"></p>
+</div>
+
+<div class="result">
+<strong>What is happening?</strong>
+<p id="explanation"></p>
+</div>
+<p class="muted" id="assumption"></p>
+</section>
+
+</main>
+
+<footer>EduBridge · Understand more by exploring more.</footer>
+
+<script>
+const experiments = {
+orbit:{
+title:"Planetary orbits",
+description:"Change a planet's orbital speed and observe how its path changes.",
+label:"Orbital speed",
+unit:"km/s",
+min:10,max:60,value:30,
+explain:v=>v<29.8?
+"The planet is moving below the approximate circular orbital speed at Earth's distance. Its path will curve inward in this simplified model.":
+v>29.8?
+"The planet is moving faster than Earth's approximate circular orbital speed. Its orbit becomes more stretched.":
+"The speed is close to Earth's circular orbital speed at 1 AU."
+},
+gravity:{
+title:"Gravity and falling",
+description:"Imagine dropping an object from the same height while changing gravitational acceleration.",
+label:"Gravity strength",
+unit:"m/s²",
+min:1,max:30,value:9.8,
+explain:v=>"The object's acceleration is "+v.toFixed(1)+" m/s². Stronger gravity means its speed increases more quickly as it falls."
+},
+projectile:{
+title:"Projectile motion",
+description:"Change the launch angle and observe the path of a projectile.",
+label:"Launch angle",
+unit:"degrees",
+min:10,max:80,value:45,
+explain:v=>"At "+v+"°, the projectile follows a different path. Without air resistance and with equal launch and landing heights, 45° gives the greatest horizontal range."
+},
+pendulum:{
+title:"Pendulum motion",
+description:"Change the pendulum length and observe how its swing changes.",
+label:"Pendulum length",
+unit:"metres",
+min:1,max:10,value:5,
+explain:v=>"A longer pendulum has a longer period. Its swing takes more time to complete."
+},
+collision:{
+title:"Collisions",
+description:"Change the speed of one object before it collides with another.",
+label:"Starting speed",
+unit:"m/s",
+min:1,max:20,value:10,
+explain:v=>"The starting momentum changes with speed. Momentum is mass multiplied by velocity, and total momentum is conserved in an isolated system."
+},
+light:{
+title:"Light and prisms",
+description:"Explore how white light separates into a spectrum when passing through a prism.",
+label:"Prism angle",
+unit:"degrees",
+min:10,max:70,value:40,
+explain:v=>"Changing the prism angle changes how light bends. Different wavelengths refract by different amounts, separating the colours."
+}
+};
+
+let current=null;
+let animation=0;
+
+function openExperiment(id){
+current=id;
+const e=experiments[id];
+document.getElementById("experiment").style.display="block";
+document.getElementById("experimentTitle").textContent=e.title;
+document.getElementById("experimentDescription").textContent=e.description;
+document.getElementById("controlLabel").textContent=e.label;
+const slider=document.getElementById("variable");
+slider.min=e.min;
+slider.max=e.max;
+slider.value=e.value;
+document.getElementById("assumption").textContent=
+id==="orbit"?"Model assumption: simplified two-body orbital motion. The displayed path is illustrative, not a full numerical orbit solver.":
+id==="gravity"?"Model assumption: constant gravitational acceleration; air resistance is ignored.":
+id==="projectile"?"Model assumption: level launch and landing heights; air resistance is ignored.":
+id==="pendulum"?"Model assumption: ideal pendulum with small swings.":
+id==="collision"?"Model assumption: a simplified one-dimensional collision illustration.":
+"Model assumption: illustrative prism demonstration, not a ray-tracing calculation.";
+updateExperiment();
+document.getElementById("experiment").scrollIntoView({behavior:"smooth"});
+}
+
+function closeExperiment(){
+document.getElementById("experiment").style.display="none";
+current=null;
+cancelAnimationFrame(animation);
+}
+
+function updateExperiment(){
+if(!current)return;
+const e=experiments[current];
+const v=Number(document.getElementById("variable").value);
+document.getElementById("controlValue").textContent=v.toFixed(1)+" "+e.unit;
+document.getElementById("explanation").textContent=e.explain(v);
+drawScene(v);
+}
+
+function drawScene(v){
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+const w=canvas.width,h=canvas.height;
+ctx.clearRect(0,0,w,h);
+ctx.fillStyle="#11182e";
+ctx.fillRect(0,0,w,h);
+ctx.strokeStyle="#34405f";
+ctx.lineWidth=1;
+for(let x=0;x<w;x+=50){
+ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
+}
+for(let y=0;y<h;y+=50){
+ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+}
+
+if(current==="orbit"){
+ctx.beginPath();ctx.arc(450,175,13,0,Math.PI*2);
+ctx.fillStyle="#ffca65";ctx.fill();
+const radius=105;
+ctx.beginPath();ctx.ellipse(450,175,radius*(1+(v-30)/100),radius,0,0,Math.PI*2);
+ctx.strokeStyle="#6575dc";ctx.lineWidth=3;ctx.stroke();
+const a=Date.now()/1000;
+const x=450+radius*Math.cos(a);
+const y=175+radius*Math.sin(a);
+drawBall(ctx,x,y,"#56d8ff");
+}
+else if(current==="gravity"){
+ctx.fillStyle="#8492a8";ctx.fillRect(100,300,700,5);
+const fall=Math.min(250,v*7);
+drawBall(ctx,450,35+fall,"#ffca65");
+ctx.fillStyle="white";ctx.font="20px Arial";ctx.fillText("Falling object",370,25);
+}
+else if(current==="projectile"){
+ctx.beginPath();
+ctx.moveTo(80,290);
+const angle=v*Math.PI/180;
+for(let t=0;t<=1;t+=.01){
+const x=80+t*700*Math.cos(angle);
+const y=290-t*700*Math.sin(angle)+t*t*280;
+if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+}
+ctx.strokeStyle="#56d8ff";ctx.lineWidth=4;ctx.stroke();
+drawBall(ctx,80,290,"#ffca65");
+}
+else if(current==="pendulum"){
+const length=70+v*13;
+const angle=Math.sin(Date.now()/500)*.5;
+const x=450+length*Math.sin(angle);
+const y=35+length*Math.cos(angle);
+ctx.strokeStyle="#d5dcff";ctx.lineWidth=4;
+ctx.beginPath();ctx.moveTo(450,35);ctx.lineTo(x,y);ctx.stroke();
+drawBall(ctx,450,35,"#ffca65",12);
+drawBall(ctx,x,y,"#56d8ff",17);
+}
+else if(current==="collision"){
+const offset=(Date.now()/10)%500;
+drawBall(ctx,150+offset,175,"#56d8ff",20);
+drawBall(ctx,700,175,"#ffca65",20);
+}
+else if(current==="light"){
+ctx.fillStyle="#eaf1ff";
+ctx.beginPath();ctx.moveTo(390,90);ctx.lineTo(500,175);ctx.lineTo(390,260);ctx.closePath();ctx.fill();
+ctx.fillStyle="#ffffff";ctx.fillRect(50,165,340,18);
+const colors=["#ff5555","#ffad45","#ffe45c","#5cda86","#52aaff","#8b72ff"];
+colors.forEach((c,i)=>{
+ctx.strokeStyle=c;ctx.lineWidth=5;
+ctx.beginPath();ctx.moveTo(500,175);ctx.lineTo(820,80+i*38);ctx.stroke();
+});
+}
+animation=requestAnimationFrame(()=>{if(current)drawScene(Number(document.getElementById("variable").value));});
+}
+
+function drawBall(ctx,x,y,color,r=13){
+ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fillStyle=color;ctx.fill();
+}
+
+function createExperiment(){
+const q=document.getElementById("customQuestion").value.toLowerCase();
+let id=null;
+if(q.includes("orbit")||q.includes("planet")||q.includes("sun"))id="orbit";
+else if(q.includes("gravity")||q.includes("fall")||q.includes("earth"))id="gravity";
+else if(q.includes("launch")||q.includes("projectile")||q.includes("angle"))id="projectile";
+else if(q.includes("pendulum")||q.includes("swing"))id="pendulum";
+else if(q.includes("collision")||q.includes("momentum"))id="collision";
+else if(q.includes("light")||q.includes("prism")||q.includes("colour")||q.includes("color"))id="light";
+
+if(id){
+document.getElementById("questionMessage").textContent="We found a related demonstration. You can explore it below.";
+openExperiment(id);
+}else{
+document.getElementById("questionMessage").textContent="We don't have a matching model for that question yet. More scientific models will be added later.";
+}
+}
+</script>
+
 </body>
 </html>
