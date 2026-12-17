@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth Science | EduBridge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7faf8;color:#20352b}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:white}
+.logo{font-size:22px;font-weight:bold;color:#23845b;text-decoration:none}
+.back{color:#23845b;text-decoration:none;font-weight:bold}
+.hero{padding:75px 8%;background:linear-gradient(90deg,#173c32dd,#173c3244),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:14px}
+.hero p{font-size:18px;max-width:620px;line-height:1.7}
+main{max-width:1150px;margin:45px auto;padding:0 22px}
+.intro{margin-bottom:30px;line-height:1.7;color:#52645a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border-radius:16px;overflow:hidden;text-decoration:none;color:#20352b;box-shadow:0 5px 20px #0000000c;transition:.2s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:175px;object-fit:cover}
+.card-content{padding:20px}
+.card h2{font-size:21px;margin-bottom:8px;color:#23845b}
+.card p{line-height:1.6;color:#68776e;font-size:14px}
+footer{text-align:center;padding:35px;color:#718078}
+@media(max-width:600px){header{padding:18px 5%}.hero{padding:60px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="../../">EduBridge</a>
+<a class="back" href="../">← Discover</a>
+</header>
+
+<section class="hero">
+<h1>Earth Science</h1>
+<p>Explore the planet beneath your feet, from its deep interior to the powerful forces that shape its surface.</p>
+</section>
+
+<main>
+<p class="intro">Earth is constantly changing. Explore the processes that shape landscapes, move continents, create volcanoes and influence our weather.</p>
+
+<div class="grid">
+
+<a class="card" href="./earth-structure.html">
+<img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=900&q=85" alt="Planet Earth">
+<div class="card-content">
+<h2>Earth's Structure</h2>
+<p>Discover the crust, mantle, outer core and inner core that make up our planet.</p>
+</div>
+</a>
+
+<a class="card" href="./plate-tectonics.html">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape">
+<div class="card-content">
+<h2>Plate Tectonics</h2>
+<p>Learn how enormous moving plates shape continents and ocean floors.</p>
+</div>
+</a>
+
+<a class="card" href="./volcanoes-earthquakes.html">
+<img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85" alt="Volcanic landscape">
+<div class="card-content">
+<h2>Volcanoes and Earthquakes</h2>
+<p>Explore the powerful geological processes that reshape Earth's surface.</p>
+</div>
+</a>
+
+<a class="card" href="./weather-climate.html">
+<img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=900&q=85" alt="Clouds in the sky">
+<div class="card-content">
+<h2>Weather and Climate</h2>
+<p>Understand the atmosphere, weather patterns and long-term climate.</p>
+</div>
+</a>
+
+</div>
+</main>
+
+<footer>EduBridge · Understand more by exploring more.</footer>
+
+</body>
+</html>
