@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology | EduBridge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7faf8;color:#20352b}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:white}
+.logo{font-size:22px;font-weight:bold;color:#23845b;text-decoration:none}
+.back{color:#23845b;text-decoration:none;font-weight:bold}
+.hero{padding:75px 8%;background:linear-gradient(90deg,#142d48dd,#142d4844),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:14px}
+.hero p{font-size:18px;max-width:620px;line-height:1.7}
+main{max-width:1150px;margin:45px auto;padding:0 22px}
+.intro{margin-bottom:30px;line-height:1.7;color:#52645a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border-radius:16px;overflow:hidden;text-decoration:none;color:#20352b;box-shadow:0 5px 20px #0000000c;transition:.2s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:175px;object-fit:cover}
+.card-content{padding:20px}
+.card h2{font-size:21px;margin-bottom:8px;color:#23845b}
+.card p{line-height:1.6;color:#68776e;font-size:14px}
+footer{text-align:center;padding:35px;color:#718078}
+@media(max-width:600px){header{padding:18px 5%}.hero{padding:60px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="../../">EduBridge</a>
+<a class="back" href="../">← Discover</a>
+</header>
+
+<section class="hero">
+<h1>Technology</h1>
+<p>Explore the inventions, systems and ideas shaping the modern world.</p>
+</section>
+
+<main>
+<p class="intro">From the tiny circuits inside computers to intelligent machines and global networks, discover the technology behind everyday life.</p>
+
+<div class="grid">
+
+<a class="card" href="./computers.html">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Computer circuit board">
+<div class="card-content">
+<h2>How Computers Work</h2>
+<p>Discover processors, memory, binary numbers and the components that make computers function.</p>
+</div>
+</a>
+
+<a class="card" href="./artificial-intelligence.html">
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Artificial intelligence concept">
+<div class="card-content">
+<h2>Artificial Intelligence</h2>
+<p>Learn how machines recognize patterns, learn from data and generate useful outputs.</p>
+</div>
+</a>
+
+<a class="card" href="./internet.html">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85" alt="Digital global network">
+<div class="card-content">
+<h2>The Internet</h2>
+<p>Explore how devices communicate and how information travels around the world.</p>
+</div>
+</a>
+
+<a class="card" href="./robotics.html">
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85" alt="Robot">
+<div class="card-content">
+<h2>Robotics</h2>
+<p>Discover how sensors, motors and software allow robots to interact with the world.</p>
+</div>
+</a>
+
+</div>
+</main>
+
+<footer>EduBridge · Understand more by exploring more.</footer>
+
+</body>
+</html>
