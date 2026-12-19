@@ -735,4 +735,56 @@
 
     algebra: {
       sections: [
-        
+             {
+          title: "1. Understanding polynomials",
+          paragraphs: [
+            "A polynomial is an expression containing variables, coefficients and non-negative integer powers.",
+            "Like terms have the same variable raised to the same power."
+          ],
+          example: "3x² + 5x² = 8x²."
+        },
+        {
+          title: "2. Factorisation",
+          paragraphs: [
+            "Factorisation rewrites an expression as a product of simpler expressions."
+          ],
+          example: "x² + 7x + 12 = (x + 3)(x + 4)."
+        }
+      ],
+      practice: {
+        q: "Factorise x² + 5x + 6.",
+        a: "Find two numbers that multiply to 6 and add to 5: 2 and 3. The answer is (x + 2)(x + 3)."
+      }
+    },
+
+    equations: {
+      sections: [],
+      practice: { q: "Solve 2x = 10.", a: "Divide both sides by 2. x = 5." }
+    },
+
+    geometry: {
+      sections: [],
+      practice: { q: "Find the area of a 4 cm by 5 cm rectangle.", a: "4 × 5 = 20 cm²." }
+    },
+
+    functions: {
+      sections: [],
+      practice: { q: "Find f(2) if f(x) = 3x.", a: "Substitute 2: f(2) = 3 × 2 = 6." }
+    },
+
+    probability: {
+      sections: [],
+      practice: { q: "What is the probability of heads on a fair coin?", a: "There are two equally likely outcomes, so the probability is 1/2." }
+    }
+  };
+
+  initTheme();
+
+  const page = document.body.dataset.page;
+
+  if (page === "home") initHome();
+  if (page === "diagnostic") initDiagnostic();
+  if (page === "results") initResults();
+  if (page === "lesson") initLesson();
+
+})();   
