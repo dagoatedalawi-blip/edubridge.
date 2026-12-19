@@ -303,7 +303,7 @@
           return;
         }
 
-        location.href = "./diagnostic.html";
+        location.href = "./diagnostics.html";
       });
     });
   }
