@@ -1,18 +1,463 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edu AI — Diagnostic</title><link rel="stylesheet" href="./css/edu-ai.css"><script defer src="./js/edu-ai.js"></script></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edu AI — Diagnostic</title>
+  <link rel="stylesheet" href="./css/edu-ai.css">
+</head>
+
 <body data-page="diagnostic">
-<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">e</span><span>Edu<span class="brand-accent">Bridge</span></span></a><nav><a class="active" href="./index.html">Edu AI</a><a href="../whatif/">What If?</a><a href="../discover/">Discover</a></nav><button class="theme-toggle" data-theme-toggle>☼ <span>Light mode</span></button></header>
+
+<header class="topbar">
+  <a class="brand" href="./index.html">
+    <span class="brand-mark">e</span>
+    <span>Edu<span class="brand-accent">Bridge</span></span>
+  </a>
+
+  <nav>
+    <a class="active" href="./index.html">Edu AI</a>
+    <a href="../whatif/">What If?</a>
+    <a href="../discover/">Discover</a>
+  </nav>
+
+  <button class="theme-toggle" data-theme-toggle>
+    Light mode
+  </button>
+</header>
+
 <main class="page-wrap">
-  <a class="back-link" href="./index.html">← Back to subjects</a>
+
+  <a class="back-link" href="./index.html">
+    ← Back to subjects
+  </a>
+
   <section class="diagnostic-shell">
-    <div class="diagnostic-top"><div><span class="eyebrow">EDU AI DIAGNOSTIC</span><h1 id="diagnostic-title">Mathematics check-in</h1><p id="diagnostic-subtitle">A first look at the skills you feel confident with — and the ones worth revisiting.</p></div><div class="mini-mascot"><div class="mascot" data-mascot><div class="brow brow-left"></div><div class="brow brow-right"></div><div class="eye eye-left"><i></i></div><div class="eye eye-right"><i></i></div><div class="mouth"></div></div></div></div>
-    <div id="diagnostic-notice" class="notice hidden"></div>
-    <div id="quiz-area" class="quiz-area">
-      <div class="quiz-meta"><span id="question-count">QUESTION 1 OF 12</span><span id="difficulty-label">APPLICATION</span></div>
-      <div class="progress-track"><div id="progress-fill"></div></div>
-      <div class="question-card"><span class="question-topic" id="question-topic">Rational and real numbers</span><h2 id="question-text">Loading your first question…</h2><div class="answer-grid" id="answer-options"></div><div id="answer-feedback" class="answer-feedback" aria-live="polite"></div><div class="question-actions"><span id="question-hint">Choose the best answer.</span><button id="next-question" class="button primary" disabled>Continue <span>→</span></button></div></div>
-      <p class="privacy-note">This is an initial estimate, not a permanent label. You can retake the diagnostic later.</p>
+
+    <div class="diagnostic-top">
+      <div>
+        <span class="eyebrow">NOURI DIAGNOSTIC</span>
+        <h1>Mathematics check-in</h1>
+        <p>
+          Discover your strengths and the topics
+          you need to improve.
+        </p>
+      </div>
+
+      <div class="mini-mascot">
+        <div class="mascot" data-mascot>
+          <div class="brow brow-left"></div>
+          <div class="brow brow-right"></div>
+          <div class="eye eye-left"><i></i></div>
+          <div class="eye eye-right"><i></i></div>
+          <div class="mouth"></div>
+        </div>
+      </div>
     </div>
-    <div id="unsupported-subject" class="empty-state hidden"><div class="empty-icon">✦</div><h2>This diagnostic is being prepared.</h2><p>The first working diagnostic is Mathematics. Physics, Chemistry and Biology will be added after their question banks are checked against the correct textbooks.</p><a class="button primary" href="./index.html">Choose another subject</a></div>
+
+    <div id="quiz-area" class="quiz-area">
+
+      <div class="quiz-meta">
+        <span id="question-count">QUESTION 1 OF 12</span>
+        <span id="difficulty-label">APPLICATION</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" style="width:0%"></div>
+      </div>
+
+      <div class="question-card">
+
+        <span class="question-topic" id="question-topic">
+          Mathematics
+        </span>
+
+        <h2 id="question-text">Loading question...</h2>
+
+        <div class="answer-grid" id="answer-options"></div>
+
+        <div id="answer-feedback"
+             class="answer-feedback"
+             aria-live="polite"></div>
+
+        <div class="question-actions">
+          <span id="question-hint">Choose the best answer.</span>
+
+          <button id="next-question"
+                  class="button primary"
+                  disabled>
+            Continue →
+          </button>
+        </div>
+
+      </div>
+
+      <p class="privacy-note">
+        This is an initial estimate of your skills.
+        You can retake the diagnostic later.
+      </p>
+
+    </div>
+
   </section>
-</main></body></html>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const $ = id => document.getElementById(id);
+
+  const questions = [
+
+    {
+      skill: "numbers",
+      topic: "Rational and real numbers",
+      q: "Simplify √48.",
+      options: ["4√3", "3√4", "6√2", "8√3"],
+      answer: 0,
+      why: "√48 = √16 × √3 = 4√3."
+    },
+
+    {
+      skill: "algebra",
+      topic: "Polynomials",
+      q: "Expand (2x − 3)(x + 4).",
+      options: [
+        "2x² + 5x − 12",
+        "2x² + 8x − 12",
+        "2x² − 5x + 12",
+        "2x² + 11x − 12"
+      ],
+      answer: 0,
+      why: "2x² + 8x − 3x − 12 = 2x² + 5x − 12."
+    },
+
+    {
+      skill: "equations",
+      topic: "Equations",
+      q: "Solve 3(2x − 1) − 4 = x + 10.",
+      options: ["x = 3", "x = 17/5", "x = 5", "x = 17"],
+      answer: 1,
+      why: "6x − 7 = x + 10, so 5x = 17."
+    },
+
+    {
+      skill: "geometry",
+      topic: "Geometry",
+      q: "A right triangle has legs 6 cm and 8 cm. Find its hypotenuse.",
+      options: ["9 cm", "10 cm", "12 cm", "14 cm"],
+      answer: 1,
+      why: "c² = 6² + 8² = 100, so c = 10."
+    },
+
+    {
+      skill: "functions",
+      topic: "Coordinate geometry",
+      q: "Which line passes through (0, 4) and (2, 0)?",
+      options: [
+        "y = 2x + 4",
+        "y = −2x + 4",
+        "y = −x + 2",
+        "y = 4x − 2"
+      ],
+      answer: 1,
+      why: "The slope is −2 and the y-intercept is 4."
+    },
+
+    {
+      skill: "probability",
+      topic: "Probability",
+      q: "A bag contains 3 red, 2 blue and 1 green ball. What is the probability of not choosing blue?",
+      options: ["1/3", "1/2", "2/3", "5/6"],
+      answer: 2,
+      why: "4 out of 6 balls are not blue. 4/6 = 2/3."
+    },
+
+    {
+      skill: "numbers",
+      topic: "Rational numbers",
+      q: "Calculate −3/4 + 5/6.",
+      options: ["1/12", "−1/12", "1/2", "−19/12"],
+      answer: 0,
+      why: "−9/12 + 10/12 = 1/12."
+    },
+
+    {
+      skill: "algebra",
+      topic: "Factorisation",
+      q: "Factorise x² + 7x + 12.",
+      options: [
+        "(x + 3)(x + 4)",
+        "(x + 2)(x + 6)",
+        "(x − 3)(x − 4)",
+        "(x + 1)(x + 12)"
+      ],
+      answer: 0,
+      why: "3 × 4 = 12 and 3 + 4 = 7."
+    },
+
+    {
+      skill: "equations",
+      topic: "Inequalities",
+      q: "Solve 2(3x − 4) > 4x + 6.",
+      options: ["x > 7", "x < 7", "x > −7", "x < −7"],
+      answer: 0,
+      why: "6x − 8 > 4x + 6, so 2x > 14."
+    },
+
+    {
+      skill: "geometry",
+      topic: "Volume",
+      q: "Find the volume of a cylinder with radius 3 cm and height 5 cm.",
+      options: [
+        "15π cm³",
+        "30π cm³",
+        "45π cm³",
+        "90π cm³"
+      ],
+      answer: 2,
+      why: "V = πr²h = π × 9 × 5 = 45π."
+    },
+
+    {
+      skill: "functions",
+      topic: "Functions",
+      q: "If f(x) = 3x − 2, find f(4).",
+      options: ["8", "10", "12", "14"],
+      answer: 1,
+      why: "f(4) = 3(4) − 2 = 10."
+    },
+
+    {
+      skill: "probability",
+      topic: "Statistics",
+      q: "Find the mean of 2, 4, 6 and 8.",
+      options: ["4", "5", "6", "20"],
+      answer: 1,
+      why: "(2 + 4 + 6 + 8) ÷ 4 = 5."
+    }
+
+  ];
+
+  let index = 0;
+  let answered = false;
+  let score = 0;
+  const stats = {};
+
+  function render() {
+
+    const q = questions[index];
+
+    answered = false;
+
+    $("question-count").textContent =
+      "QUESTION " + (index + 1) + " OF " + questions.length;
+
+    $("question-topic").textContent = q.topic;
+    $("question-text").textContent = q.q;
+
+    $("difficulty-label").textContent =
+      index < 6 ? "APPLICATION" : "FOLLOW-UP";
+
+    $("progress-fill").style.width =
+      (index / questions.length * 100) + "%";
+
+    $("answer-options").innerHTML = "";
+    $("answer-feedback").textContent = "";
+    $("answer-feedback").className = "answer-feedback";
+
+    $("next-question").disabled = true;
+
+    $("next-question").textContent =
+      index === questions.length - 1
+        ? "See results →"
+        : "Continue →";
+
+    $("question-hint").textContent = "Choose the best answer.";
+
+    q.options.forEach(function (option, i) {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "answer-option";
+      button.textContent = option;
+
+      button.addEventListener("click", function () {
+        choose(i);
+      });
+
+      $("answer-options").appendChild(button);
+
+    });
+
+  }
+
+  function choose(choice) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[index];
+    const correct = choice === q.answer;
+
+    if (!stats[q.skill]) {
+      stats[q.skill] = {
+        correct: 0,
+        total: 0
+      };
+    }
+
+    stats[q.skill].total++;
+
+    if (correct) {
+      score++;
+      stats[q.skill].correct++;
+    }
+
+    const buttons =
+      $("answer-options").querySelectorAll("button");
+
+    buttons.forEach(function (button, i) {
+
+      button.disabled = true;
+
+      if (i === q.answer) {
+        button.classList.add("correct-option");
+      }
+
+      if (i === choice && !correct) {
+        button.classList.add("wrong-option");
+      }
+
+    });
+
+    $("answer-feedback").className =
+      "answer-feedback " + (correct ? "good" : "bad");
+
+    $("answer-feedback").textContent =
+      (correct ? "Correct! " : "Not quite. ") + q.why;
+
+    $("next-question").disabled = false;
+
+    $("question-hint").textContent =
+      correct ? "Nice work." : "Review the explanation.";
+
+    if (index === questions.length - 1) {
+      $("progress-fill").style.width = "100%";
+    }
+
+  }
+
+  $("next-question").addEventListener("click", function () {
+
+    if (!answered) return;
+
+    index++;
+
+    if (index < questions.length) {
+      render();
+    } else {
+      finish();
+    }
+
+  });
+
+  function finish() {
+
+    const result = {
+      subject: "Mathematics",
+      stats: stats,
+      score: score,
+      total: questions.length,
+      finishedAt: Date.now()
+    };
+
+    try {
+
+      const key = "edubridge-edu-ai-v1";
+
+      let data = {};
+
+      try {
+        data = JSON.parse(localStorage.getItem(key) || "{}");
+      } catch (error) {
+        data = {};
+      }
+
+      data.subject = "Mathematics";
+      data.result = result;
+
+      localStorage.setItem(key, JSON.stringify(data));
+
+      window.location.href = "./results.html";
+
+    } catch (error) {
+
+      $("answer-feedback").textContent =
+        "Unable to save results. Please try again.";
+
+    }
+
+  }
+
+  const themeButton =
+    document.querySelector("[data-theme-toggle]");
+
+  function updateTheme() {
+
+    const light =
+      document.documentElement.dataset.theme === "light";
+
+    if (themeButton) {
+      themeButton.textContent =
+        light ? "Dark mode" : "Light mode";
+    }
+
+  }
+
+  try {
+
+    const theme = localStorage.getItem("edubridge-theme");
+
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+    }
+
+  } catch (error) {
+    console.error(error);
+  }
+
+  if (themeButton) {
+
+    themeButton.addEventListener("click", function () {
+
+      const next =
+        document.documentElement.dataset.theme === "light"
+          ? "dark"
+          : "light";
+
+      document.documentElement.dataset.theme = next;
+
+      try {
+        localStorage.setItem("edubridge-theme", next);
+      } catch (error) {
+        console.error(error);
+      }
+
+      updateTheme();
+
+    });
+
+  }
+
+  updateTheme();
+  render();
+
+});
+</script>
+
+</body>
+</html>
